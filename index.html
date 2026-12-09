@@ -247,3 +247,749 @@
 
     .breadcrumbs-bar a {
       color: var(--morado);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .breadcrumbs-bar a:hover {
+      text-decoration: underline;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, rgba(36, 16, 59, 0.92), rgba(59, 29, 94, 0.86)), url('evento-1.jpg') center/cover no-repeat;
+      color: var(--blanco);
+      padding: 5.5rem 1.5rem;
+      text-align: center;
+    }
+
+    .hero-content {
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--dorado);
+      color: var(--morado-oscuro);
+      font-weight: 700;
+      font-size: 0.82rem;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.18;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: #ede7f6;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 1.65rem;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: transform 0.2s, background-color 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background-color: var(--dorado);
+      color: var(--morado-oscuro);
+    }
+
+    .btn-secondary {
+      border: 2px solid var(--dorado-claro);
+      color: var(--blanco);
+    }
+
+    /* Secciones generales */
+    section {
+      padding: 4.5rem 1.5rem;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 2.8rem;
+    }
+
+    .section-title h2 {
+      font-size: 2rem;
+      color: var(--morado);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--gris);
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Trayectoria e Impacto */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2.2rem;
+      align-items: center;
+    }
+
+    .about-card {
+      background: var(--blanco);
+      padding: 2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(36, 16, 59, 0.08);
+      border-top: 5px solid var(--dorado);
+    }
+
+    .about-card h3 {
+      color: var(--morado);
+      margin-bottom: 0.8rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .stat-box {
+      background: var(--morado);
+      color: var(--blanco);
+      padding: 1.4rem;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 1.9rem;
+      color: var(--dorado-claro);
+    }
+
+    .stat-box span {
+      font-size: 0.88rem;
+    }
+
+    /* Proyectos 2020 - 2024 */
+    .era-heading {
+      font-size: 1.35rem;
+      color: var(--morado-oscuro);
+      margin: 2.5rem 0 1.2rem;
+      padding-left: 0.85rem;
+      border-left: 4px solid var(--dorado);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.75rem;
+    }
+
+    .card {
+      background: var(--blanco);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      background-color: #ece6f5;
+    }
+
+    .card-body {
+      padding: 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-tag {
+      display: inline-block;
+      align-self: flex-start;
+      background: #efe7fa;
+      color: var(--morado);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    .card-body h3 {
+      color: var(--morado-oscuro);
+      font-size: 1.18rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .card-body p {
+      color: var(--gris);
+      font-size: 0.93rem;
+      flex: 1;
+    }
+
+    /* Certificaciones y Alianzas */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cert-card {
+      background: var(--blanco);
+      border-radius: 12px;
+      padding: 1.35rem;
+      box-shadow: 0 4px 16px rgba(36, 16, 59, 0.07);
+      border-left: 4px solid var(--morado);
+    }
+
+    .cert-card h3 {
+      color: var(--morado-oscuro);
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .cert-card p {
+      color: var(--gris);
+      font-size: 0.9rem;
+    }
+
+    /* Contacto */
+    .contact-wrapper {
+      background: var(--morado-oscuro);
+      color: var(--blanco);
+      border-radius: 18px;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .contact-info h3 {
+      color: var(--dorado-claro);
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      margin-bottom: 0.8rem;
+      color: #e6dff0;
+    }
+
+    .contact-info a {
+      color: var(--dorado-claro);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-info a:hover {
+      text-decoration: underline;
+    }
+
+    .social-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.2rem;
+    }
+
+    .btn-wa {
+      background-color: var(--wa);
+      color: #ffffff !important;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--wa-oscuro);
+    }
+
+    .btn-ig {
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: #ffffff !important;
+      padding: 0.75rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .contact-form button {
+      background: var(--dorado);
+      color: var(--morado-oscuro);
+      font-weight: 700;
+      border: none;
+      padding: 0.95rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    /* Botón flotante de WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 1200;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background-color: var(--wa);
+      color: var(--blanco);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.8rem 1.25rem;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      transition: background-color 0.2s, transform 0.2s;
+    }
+
+    .wa-float:hover {
+      background-color: var(--wa-oscuro);
+      transform: translateY(-3px);
+    }
+
+    .wa-float svg {
+      width: 20px;
+      height: 20px;
+      flex: none;
+    }
+
+    footer {
+      background: #170926;
+      color: #cfc6dc;
+      text-align: center;
+      padding: 1.8rem 1rem 5rem;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    footer a {
+      color: var(--dorado-claro);
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#inicio" class="brand">
+        <img src="logo.png" alt="Logo Fundación Casa Cultural Memoria" />
+        <div class="brand-text">
+          <span>CASA CULTURAL MEMORIA</span>
+          <small>Portafolio 2020–2024 · Bogotá</small>
+        </div>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#trayectoria">Trayectoria</a></li>
+          <li><a href="#proyectos-2020-2024">Proyectos 2020–2024</a></li>
+          <li><a href="#certificaciones">Certificaciones</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="nav-social">
+          <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Fundación Casa Cultural Memoria" title="Instagram @fundacioncasamemoria">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2zm0 10.9a4.3 4.3 0 1 1 0-8.6 4.3 4.3 0 0 1 0 8.6zm6.8-11.2a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0z"/></svg>
+          </a>
+          <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp +57 321 3474836" title="WhatsApp +57 321 3474836">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.6 1.4 5.6 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.4zM12 21.5c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.6 9.6 0 0 1-1.5-5.1c0-5.3 4.3-9.6 9.6-9.6 2.6 0 5 1 6.8 2.8a9.6 9.6 0 0 1 2.8 6.8c0 5.3-4.3 9.6-9.6 9.6zm5.3-7.2c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Barra visual de migas de pan -->
+  <nav class="breadcrumbs-bar" aria-label="Migas de pan">
+    <ol>
+      <li><a href="#inicio">Fundación Casa Cultural Memoria</a></li>
+      <li>›</li>
+      <li><a href="#trayectoria">Bogotá (Chapinero · San Felipe · Barrios Unidos)</a></li>
+      <li>›</li>
+      <li><a href="#proyectos-2020-2024">Portafolio 2020–2024</a></li>
+    </ol>
+  </nav>
+
+  <section id="inicio" class="hero" style="max-width: 100%;">
+    <div class="hero-content">
+      <span class="badge">Portafolio 2020 – 2024 · Distrito Chapinero · San Felipe</span>
+      <h1>Co-creación cultural, arte comunitario y memoria histórica</h1>
+      <p>Recorrido de procesos artísticos, teatrales, audiovisuales y formativos con mujeres, jóvenes, comunidad LGBTIQ+ y víctimas del conflicto armado en Bogotá.</p>
+      <div class="hero-buttons">
+        <a href="#proyectos-2020-2024" class="btn btn-primary">Ver Proyectos 2020–2024</a>
+        <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp +57 321 3474836</a>
+        <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Instagram</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="trayectoria">
+    <div class="section-title">
+      <h2>Trayectoria (2020 – 2024)</h2>
+      <p>Espacio multicultural liderado por <strong>Jonattan Gorrin</strong>, articulando redes de artistas, gestores culturales, entidades locales y distritales.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-card">
+        <h3>Reconstrucción de memoria, verdad y reconciliación</h3>
+        <p>Desarrollamos proyectos sociales, ambientales y culturales con enfoque diferencial en el Distrito Chapinero, San Felipe y Barrios Unidos, con teatro, cine comunitario ("Entre Cine"), escritura creativa, música, danza y artes plásticas, incluyendo participación en SMARTFILMS y Grandes Historias del MinTIC.</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <strong>+1.250</strong>
+          <span>Personas formadas en procesos artísticos</span>
+        </div>
+        <div class="stat-box">
+          <strong>+10</strong>
+          <span>Festivales y 8 muestras artísticas</span>
+        </div>
+        <div class="stat-box">
+          <strong>+450</strong>
+          <span>Participantes en talleres de cine y actuación</span>
+        </div>
+        <div class="stat-box">
+          <strong>6</strong>
+          <span>Circuitos teatrales y 7 exposiciones</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos-2020-2024">
+    <div class="section-title">
+      <h2>Proyectos 2020 – 2024</h2>
+      <p>Historial completo de exposiciones, talleres, obras teatrales, festivales y producciones audiovisuales del portafolio.</p>
+    </div>
+
+    <!-- 2020 -->
+    <h3 class="era-heading">Proyectos 2020</h3>
+    <div class="cards-grid">
+      <article class="card">
+        <img src="rostros perdidos.png" alt="Expo Rostros Perdidos 2020" />
+        <div class="card-body">
+          <span class="card-tag">2020 · Exposición</span>
+          <h3>Expo: Rostros Perdidos</h3>
+          <p>Arte comunitario con víctimas de Barrios Unidos plasmando en trozos de tela y papel los rostros perdidos de la guerra colombiana.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="Escribiendo nuestras huellas.png" alt="Taller Escribiendo Nuestras Huellas 2020" />
+        <div class="card-body">
+          <span class="card-tag">2020 · Escritura Creativa</span>
+          <h3>Taller: Escribiendo Nuestras Huellas</h3>
+          <p>Escritura creativa para reconstruir la memoria histórica; proyecto de Presupuestos Participativos con la Alcaldía Local de Barrios Unidos y la Unidad de Víctimas.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="sangre de mi sangre.png" alt="Expo Sangre de mi Sangre 2020" />
+        <div class="card-body">
+          <span class="card-tag">2020 · Exposición Temporal</span>
+          <h3>Expo: “Sangre de mi Sangre”</h3>
+          <p>Exposición temporal de la artista Virginia Di Lauro sobre el impacto de la violencia en los campos colombianos, con apoyo de cooperación internacional latinoamericana.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 2021 - 2022 -->
+    <h3 class="era-heading">Proyectos 2021 – 2022</h3>
+    <div class="cards-grid">
+      <article class="card">
+        <img src="noche en la ventana.png" alt="Expo Noche en la Ventana 2021" />
+        <div class="card-body">
+          <span class="card-tag">2021 · Exposición</span>
+          <h3>Expo: Noche en la Ventana</h3>
+          <p>Proyecto de co-creación comunitaria con las madres víctimas de la localidad, acompañada de la artista Angie Jacome. Dentro de este proceso se reflejó las noches en la ventana de las madres que esperan a sus hijos, esposos, hermanos, amigos.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="títulos humanizados.png" alt="Títeres Humanizados 2021" />
+        <div class="card-body">
+          <span class="card-tag">2021 · Teatro Memoria</span>
+          <h3>Títeres Humanizados</h3>
+          <p>Espectáculo de títeres y teatro dirigido por el Teatro Memoria, surge de un proceso formativo integral con jóvenes de la localidad que les permite crear desde la imaginación e improvisación para la construcción colectiva.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="taller de dibujo.png" alt="Taller de Dibujo 2021" />
+        <div class="card-body">
+          <span class="card-tag">2021 · Artes Plásticas</span>
+          <h3>Taller de Dibujo</h3>
+          <p>El Taller de Dibujo es un proceso formativo continuo enfocado a jóvenes de la localidad en donde permite el intercambio de conocimiento y las técnicas, jugando con lo no convencional y la creación colectiva partiendo de una palabra, imagen o cosa.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-5.jpg" alt="Expresión del Cuerpo, Taller del Perdón y Noches de Memoria 2021" />
+        <div class="card-body">
+          <span class="card-tag">2021 · Memoria y Cuerpo</span>
+          <h3>Expresión del Cuerpo, Taller del Perdón y Noches de Memoria</h3>
+          <p>Cuerpo y voz escénica, acompañamiento a mujeres víctimas con la Unidad de Víctimas y encuentros quincenales / podcast compartidos por WhatsApp.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-6.jpg" alt="Libro Escribiendo Nuestras Huellas y San Felipe El Artista 2021-2022" />
+        <div class="card-body">
+          <span class="card-tag">2021–2022 · Libro y Teatro</span>
+          <h3>Libro Escribiendo Nuestras Huellas & San Felipe El Artista</h3>
+          <p>Publicación recopilatoria de relatos y sanación literaria, junto a la obra en 5 actos sobre la reinvención de artistas locales en pandemia.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-1.jpg" alt="La Comadre, Escuela de Música y Danza 2021-2022" />
+        <div class="card-body">
+          <span class="card-tag">2021–2022 · Teatro, Música y Danza</span>
+          <h3>Obra “La Comadre”, Escuela de Música y Danza Folklórica</h3>
+          <p>Tragicomedia familiar de Teatro Memoria y procesos formativos musicales y dancísticos para niños y jóvenes de la localidad.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-2.jpg" alt="Taller Entre Cine y Grupo de Teatro Memoria 2022" />
+        <div class="card-body">
+          <span class="card-tag">2022 · Cine y Teatro</span>
+          <h3>Taller “Entre Cine” & Grupo de Teatro Memoria</h3>
+          <p>Formación audiovisual e interpretación (iniciativa con ~550 votos comunitarios) y consolidación del salón con más de 10 obras presentadas en 2022.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-3.jpg" alt="Escritura Creativa, Personajes, Emoticón y Viejoteca 2022" />
+        <div class="card-body">
+          <span class="card-tag">2022 · Formación y Comunidad</span>
+          <h3>Escritura Creativa, Emoticón (PROCEDA), Festival Navideño y Viejoteca</h3>
+          <p>Creación de personajes, educación ambiental con colegios de San Felipe y Universidad Nacional, festival navideño y actividades recreativas para adultos mayores.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 2023 -->
+    <h3 class="era-heading">Proyectos 2023</h3>
+    <div class="cards-grid">
+      <article class="card">
+        <img src="evento-4.jpg" alt="Círculos de Memoria, Festival de las Artes y Entre Cine 2023" />
+        <div class="card-body">
+          <span class="card-tag">2023 · Memoria, Festival y Cine</span>
+          <h3>Círculos de Memoria, Festival de las Artes & Entre Cine</h3>
+          <p>Lectura, poesía e investigación con víctimas; festival multidisciplinario en San Felipe y módulos formativos para más de 70 jóvenes.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-5.jpg" alt="Formando Unidos, Producción Audiovisual y Actoral 2023" />
+        <div class="card-body">
+          <span class="card-tag">2023 · Audiovisual y Actuación</span>
+          <h3>Formando Unidos, Producción Audiovisual y Taller Actoral</h3>
+          <p>Herramientas para set de grabación, rodaje inmersivo de cortometrajes y preparación escénica e interpretación.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-6.jpg" alt="Taller de Montaje, Cuidando e Imagina y Expo La Tierra 2023" />
+        <div class="card-body">
+          <span class="card-tag">2023 · Teatro, Niñez y Arte</span>
+          <h3>Montaje Teatral, Cuidando e Imagina & Expo “La Tierra”</h3>
+          <p>Teatro para más de 50 jóvenes, pintura y educación ambiental con más de 100 niños de San Felipe y Juan XIII, y exposición de Diego Zúñiga.</p>
+        </div>
+      </article>
+    </div>
+
+    <!-- 2024 -->
+    <h3 class="era-heading">Proyectos 2024</h3>
+    <div class="cards-grid">
+      <article class="card">
+        <img src="evento-1.jpg" alt="Cultura Fest y Festival San Felipe El Artista 2024" />
+        <div class="card-body">
+          <span class="card-tag">2024 · Festivales</span>
+          <h3>Cultura Fest & Festival San Felipe El Artista</h3>
+          <p>Encuentros de gestión cultural, teatro, cine, música, danza, literatura y emprendimientos que impactaron a más de 1.200 y 1.500 personas respectivamente.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-2.jpg" alt="Serie El Día Que Regresen y Cortometraje Renacer 2024" />
+        <div class="card-body">
+          <span class="card-tag">2024 · Memoria Studio Films</span>
+          <h3>Serie “El Día Que Regresen” & Cortometraje “Renacer”</h3>
+          <p>Producciones en co-producción con Canal 13 y MinTIC sobre memoria del conflicto armado y resiliencia de las mujeres trans en Colombia.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-3.jpg" alt="Escuela de Música, Festival El Principito y Circuito Memoria 2024" />
+        <div class="card-body">
+          <span class="card-tag">2024 · Música, Infancia y Circuito</span>
+          <h3>Escuela de Música, Festival El Principito & Circuito Memoria</h3>
+          <p>Géneros musicales colombianos, festival con Fundación Ser e ICBF para 3.000 niños y tres días de circuito cultural con alianza COP16 (Jorge Torres).</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-4.jpg" alt="Cirquito Elemental, Cirquito en Calle y Cultura Fest Vol. 2 2024" />
+        <div class="card-body">
+          <span class="card-tag">2024 · Circo, Calle y Juventud</span>
+          <h3>Cirquito Elemental, Cirquito en Calle & Cultura Fest Vol. 2</h3>
+          <p>Teatro y circo sensorial sobre agua, fuego, tierra y aire en San Felipe y 7 de Agosto, más encuentro juvenil con Nasqua y Alcaldía de Barrios Unidos.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-5.jpg" alt="25N Mujer en Paz, Podcast Mujeres en Memoria y Teatro Memoria 2024" />
+        <div class="card-body">
+          <span class="card-tag">2024 · Mujeres y Espacio Público</span>
+          <h3>25N Mujer en Paz, Podcast Mujeres en Memoria & Teatro Callejero</h3>
+          <p>Jornada con Fiona Horsey, podcast de 5 capítulos (Beca Ministerio de Cultura) con mujeres lideresas víctimas e intervenciones en espacio público.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="evento-6.jpg" alt="Teatro Mágica Navidad, Orgullo LGBTIQ+ y Novenas Navideñas 2024" />
+        <div class="card-body">
+          <span class="card-tag">2024 · Cierre de Año y Diversidad</span>
+          <h3>Teatro Mágica Navidad, Orgullo LGBTIQ+ & Novenas Navideñas</h3>
+          <p>Obra navideña familiar, show performativo con Akira Drag en el 7 de Agosto y presentaciones musicales de carranga, vallenato, salsa y mariachi.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="certificaciones">
+    <div class="section-title">
+      <h2>Certificaciones y Respaldo Institucional (2020–2024)</h2>
+      <p>Constancias y alianzas registradas en el portafolio por procesos comunitarios, culturales y de memoria histórica.</p>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <h3>Corporación Social Amor y Luz</h3>
+        <p>Certificación del 20 de febrero de 2020 por proyectos de reconstrucción de memoria de víctimas y apoyo comunitario en Barrios Unidos.</p>
+      </div>
+      <div class="cert-card">
+        <h3>360° Creativos Asociados SAS</h3>
+        <p>Certificación del 11 de diciembre de 2022 por 5 proyectos sociales y culturales con víctimas y jóvenes de Barrios Unidos.</p>
+      </div>
+      <div class="cert-card">
+        <h3>Colectivo Juvenil Entre Cine</h3>
+        <p>Certificación del 19 de marzo de 2023 por talleres de cine, teatro y participación ciudadana (2021–2022).</p>
+      </div>
+      <div class="cert-card">
+        <h3>Colectivo El Portón y Agrupación La Voltereta</h3>
+        <p>Certificaciones de junio y julio de 2023 por trabajo social, cultural, ambiental, procesos formativos y obras teatrales en San Felipe.</p>
+      </div>
+      <div class="cert-card">
+        <h3>Real Academia de Arte y Teatro</h3>
+        <p>Certificados de reconocimiento (enero de 2022 y agosto de 2023) por gestión cultural y formación artística en Barrios Unidos.</p>
+      </div>
+      <div class="cert-card">
+        <h3>Fundación EcoPlanetGreen & SCRD (Es Cultura Local 2023)</h3>
+        <p>Constancia del 24 de octubre de 2023 por proyectos de memoria y paz en San Felipe, y participación en convocatorias distritales.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <h3>Visítanos o Escríbenos</h3>
+        <p><strong>Sede Chapinero:</strong> Calle 69A # 39-65, Bogotá</p>
+        <p><strong>Sede Cultural San Felipe:</strong> Calle 72A # 20A-65, Bogotá</p>
+        <p><strong>Director:</strong> Jonattan Gorrin</p>
+        <p><strong>Teléfono / WhatsApp:</strong> <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer">+57 321 347 4836</a></p>
+        <p><strong>Instagram:</strong> <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer">@fundacioncasamemoria</a></p>
+        <p><strong>Correo:</strong> <a href="mailto:casaculturalmemoria@gmail.com">casaculturalmemoria@gmail.com</a></p>
+        <div class="social-buttons">
+          <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" class="btn-wa">Escribir por WhatsApp</a>
+          <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer" class="btn-ig">Seguir en Instagram</a>
+        </div>
+      </div>
+      <form class="contact-form" action="mailto:casaculturalmemoria@gmail.com" method="post" enctype="text/plain">
+        <input type="text" name="nombre" placeholder="Tu nombre completo" required />
+        <input type="email" name="correo" placeholder="Tu correo electrónico" required />
+        <textarea name="mensaje" rows="4" placeholder="Cuéntanos en qué taller, obra o alianza deseas participar..." required></textarea>
+        <button type="submit">Enviar mensaje</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a class="wa-float" href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp +57 321 3474836">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.6 1.4 5.6 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.4zM12 21.5c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.6 9.6 0 0 1-1.5-5.1c0-5.3 4.3-9.6 9.6-9.6 2.6 0 5 1 6.8 2.8a9.6 9.6 0 0 1 2.8 6.8c0 5.3-4.3 9.6-9.6 9.6zm5.3-7.2c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+    <span>+57 321 3474836</span>
+  </a>
+
+  <footer>
+    <p>
+      &copy; 2026 Fundación Casa Cultural Memoria · Bogotá, Colombia ·
+      <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer">WhatsApp</a> ·
+      <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer">@fundacioncasamemoria</a>
+    </p>
+  </footer>
+
+</body>
+</html>
