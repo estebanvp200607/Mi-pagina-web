@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fundación Casa Cultural Memoria | Portafolio 2020–2024 en Bogotá</title>
-  <meta name="description" content="Portafolio 2020–2024 de Fundación Casa Cultural Memoria en Bogotá (Chapinero y San Felipe / Barrios Unidos). Teatro, cine comunitario, escritura creativa, festivales y memoria histórica." />
-  <meta name="keywords" content="Casa Cultural Memoria, Fundación Casa Cultural Memoria, portafolio 2020 2024, teatro Bogotá, cine comunitario, San Felipe, Chapinero, Barrios Unidos, Rostros Perdidos, Escribiendo Nuestras Huellas, Entre Cine" />
+  <title>Fundación Casa Cultural Memoria | Portafolio 2020–2022 en Bogotá</title>
+  <meta name="description" content="Portafolio de Fundación Casa Cultural Memoria en Bogotá (Chapinero y San Felipe / Barrios Unidos). Misión, visión, trayectoria, teatro, cine comunitario, escritura creativa y memoria histórica." />
+  <meta name="keywords" content="Casa Cultural Memoria, Fundación Casa Cultural Memoria, misión visión trayectoria, teatro Bogotá, cine comunitario, San Felipe, Chapinero, Barrios Unidos, Rostros Perdidos, Escribiendo Nuestras Huellas" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="author" content="Fundación Casa Cultural Memoria" />
   <meta name="geo.region" content="CO-DC" />
@@ -17,8 +17,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="es_CO" />
   <meta property="og:site_name" content="Fundación Casa Cultural Memoria" />
-  <meta property="og:title" content="Fundación Casa Cultural Memoria | Portafolio 2020–2024" />
-  <meta property="og:description" content="Co-creación cultural, arte comunitario y memoria histórica en Bogotá (2020–2024)." />
+  <meta property="og:title" content="Fundación Casa Cultural Memoria | Misión, Visión y Trayectoria" />
+  <meta property="og:description" content="Co-creación cultural, arte comunitario y memoria histórica en Bogotá." />
   <meta property="og:url" content="https://estebanvp200607.github.io/Mi-pagina-web/" />
   <meta property="og:image" content="https://estebanvp200607.github.io/Mi-pagina-web/logo.png" />
 
@@ -37,20 +37,20 @@
       {
         "@type": "ListItem",
         "position": 2,
+        "name": "Misión y Visión",
+        "item": "https://estebanvp200607.github.io/Mi-pagina-web/#mision-vision"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
         "name": "Trayectoria",
         "item": "https://estebanvp200607.github.io/Mi-pagina-web/#trayectoria"
       },
       {
         "@type": "ListItem",
-        "position": 3,
-        "name": "Proyectos 2020–2022",
-        "item": "https://estebanvp200607.github.io/Mi-pagina-web/#proyectos-2020-2021"
-      },
-      {
-        "@type": "ListItem",
         "position": 4,
-        "name": "Certificaciones",
-        "item": "https://estebanvp200607.github.io/Mi-pagina-web/#certificaciones"
+        "name": "Proyectos 2020–2022",
+        "item": "https://estebanvp200607.github.io/Mi-pagina-web/#proyectos-2020-2022"
       },
       {
         "@type": "ListItem",
@@ -71,7 +71,7 @@
     "url": "https://estebanvp200607.github.io/Mi-pagina-web/",
     "logo": "https://estebanvp200607.github.io/Mi-pagina-web/logo.png",
     "image": "https://estebanvp200607.github.io/Mi-pagina-web/rostros%20perdidos.png",
-    "description": "Espacio de co-creación y diversificación cultural en Chapinero y San Felipe, Bogotá (2020–2024).",
+    "description": "Espacio de co-creación y diversificación cultural en Chapinero y San Felipe, Bogotá.",
     "founder": {
       "@type": "Person",
       "name": "Jonattan Gorrin"
@@ -347,6 +347,66 @@
       margin: 0 auto;
     }
 
+    /* Misión y Visión */
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .mv-card {
+      background: var(--blanco);
+      padding: 2.2rem;
+      border-radius: 14px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+      border-top: 5px solid var(--dorado);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mv-card.vision {
+      background: var(--negro-oscuro);
+      color: var(--blanco);
+      border-top-color: var(--dorado-claro);
+    }
+
+    .mv-label {
+      display: inline-block;
+      align-self: flex-start;
+      background: #f4f4f5;
+      color: var(--negro-oscuro);
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      padding: 0.25rem 0.7rem;
+      border-radius: 6px;
+    }
+
+    .mv-card.vision .mv-label {
+      background: rgba(243, 210, 122, 0.16);
+      color: var(--dorado-claro);
+    }
+
+    .mv-card h3 {
+      font-size: 1.4rem;
+      color: var(--negro-oscuro);
+    }
+
+    .mv-card.vision h3 {
+      color: var(--dorado-claro);
+    }
+
+    .mv-card p {
+      color: var(--gris);
+      font-size: 0.98rem;
+    }
+
+    .mv-card.vision p {
+      color: #e4e4e7;
+    }
+
     /* Trayectoria e Impacto */
     .about-grid {
       display: grid;
@@ -457,32 +517,6 @@
       color: var(--gris);
       font-size: 0.93rem;
       flex: 1;
-    }
-
-    /* Certificaciones y Alianzas */
-    .certs-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .cert-card {
-      background: var(--blanco);
-      border-radius: 12px;
-      padding: 1.35rem;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
-      border-left: 4px solid var(--negro);
-    }
-
-    .cert-card h3 {
-      color: var(--negro-oscuro);
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .cert-card p {
-      color: var(--gris);
-      font-size: 0.9rem;
     }
 
     /* Contacto */
@@ -645,9 +679,9 @@
       <nav aria-label="Navegación principal">
         <ul>
           <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#mision-vision">Misión y Visión</a></li>
           <li><a href="#trayectoria">Trayectoria</a></li>
-          <li><a href="#proyectos-2020-2021">Proyectos 2020–2022</a></li>
-          <li><a href="#certificaciones">Certificaciones</a></li>
+          <li><a href="#proyectos-2020-2022">Proyectos 2020–2022</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
         <div class="nav-social">
@@ -667,9 +701,11 @@
     <ol>
       <li><a href="#inicio">Fundación Casa Cultural Memoria</a></li>
       <li>›</li>
-      <li><a href="#trayectoria">Bogotá (Chapinero · San Felipe · Barrios Unidos)</a></li>
+      <li><a href="#mision-vision">Misión y Visión</a></li>
       <li>›</li>
-      <li><a href="#proyectos-2020-2021">Proyectos 2020–2022</a></li>
+      <li><a href="#trayectoria">Trayectoria</a></li>
+      <li>›</li>
+      <li><a href="#proyectos-2020-2022">Proyectos 2020–2022</a></li>
     </ol>
   </nav>
 
@@ -679,10 +715,30 @@
       <h1>Co-creación cultural, arte comunitario y memoria histórica</h1>
       <p>Recorrido de procesos artísticos, teatrales, audiovisuales y formativos con mujeres, jóvenes, comunidad LGBTIQ+ y víctimas del conflicto armado en Bogotá.</p>
       <div class="hero-buttons">
-        <a href="#proyectos-2020-2021" class="btn btn-primary">Ver Proyectos 2020–2022</a>
+        <a href="#proyectos-2020-2022" class="btn btn-primary">Ver Proyectos 2020–2022</a>
         <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">WhatsApp +57 321 3474836</a>
         <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Instagram</a>
       </div>
+    </div>
+  </section>
+
+  <section id="mision-vision">
+    <div class="section-title">
+      <h2>Misión y Visión</h2>
+      <p>Identidad institucional y propósito cultural de la Fundación Casa Cultural Memoria en Bogotá.</p>
+    </div>
+    <div class="mv-grid">
+      <article class="mv-card">
+        <span class="mv-label">Nuestro Propósito</span>
+        <h3>Misión</h3>
+        <p>Promover la co-creación cultural, el arte comunitario y la reconstrucción de la memoria histórica en Bogotá mediante procesos formativos, escénicos, audiovisuales y literarios con enfoque diferencial, fortaleciendo la participación y la sanación simbólica de víctimas del conflicto armado, mujeres, jóvenes y comunidad LGBTIQ+.</p>
+      </article>
+
+      <article class="mv-card vision">
+        <span class="mv-label">Proyección Cultural</span>
+        <h3>Visión</h3>
+        <p>Consolidarnos como un referente distrital y nacional de innovación artística, memoria viva y transformación social desde el Distrito Chapinero, San Felipe y Barrios Unidos, articulando redes comunitarias, institucionales y creativas que impulsen la paz, la verdad y la reconciliación.</p>
+      </article>
     </div>
   </section>
 
@@ -717,7 +773,7 @@
     </div>
   </section>
 
-  <section id="proyectos-2020-2021">
+  <section id="proyectos-2020-2022">
     <div class="section-title">
       <h2>Proyectos 2020 – 2022</h2>
       <p>Exposiciones, talleres, publicaciones y procesos comunitarios registrados hasta el año 2022.</p>
@@ -823,39 +879,6 @@
           <p>El libro "Escribiendo Nuestras Huellas" surgió como una manifestación tangible de los resultados del taller homónimo organizado por la Casa Cultural Memoria. Este libro representa la recopilación de las historias, experiencias y creaciones literarias de los participantes en el taller, que se centró en la escritura como una forma de expresión y sanación.</p>
         </div>
       </article>
-    </div>
-  </section>
-
-  <section id="certificaciones">
-    <div class="section-title">
-      <h2>Certificaciones y Respaldo Institucional (2020–2024)</h2>
-      <p>Constancias y alianzas registradas en el portafolio por procesos comunitarios, culturales y de memoria histórica.</p>
-    </div>
-    <div class="certs-grid">
-      <div class="cert-card">
-        <h3>Corporación Social Amor y Luz</h3>
-        <p>Certificación del 20 de febrero de 2020 por proyectos de reconstrucción de memoria de víctimas y apoyo comunitario en Barrios Unidos.</p>
-      </div>
-      <div class="cert-card">
-        <h3>360° Creativos Asociados SAS</h3>
-        <p>Certificación del 11 de diciembre de 2022 por 5 proyectos sociales y culturales con víctimas y jóvenes de Barrios Unidos.</p>
-      </div>
-      <div class="cert-card">
-        <h3>Colectivo Juvenil Entre Cine</h3>
-        <p>Certificación del 19 de marzo de 2023 por talleres de cine, teatro y participación ciudadana (2021–2022).</p>
-      </div>
-      <div class="cert-card">
-        <h3>Colectivo El Portón y Agrupación La Voltereta</h3>
-        <p>Certificaciones de junio y julio de 2023 por trabajo social, cultural, ambiental, procesos formativos y obras teatrales en San Felipe.</p>
-      </div>
-      <div class="cert-card">
-        <h3>Real Academia de Arte y Teatro</h3>
-        <p>Certificados de reconocimiento (enero de 2022 y agosto de 2023) por gestión cultural y formación artística en Barrios Unidos.</p>
-      </div>
-      <div class="cert-card">
-        <h3>Fundación EcoPlanetGreen & SCRD (Es Cultura Local 2023)</h3>
-        <p>Constancia del 24 de octubre de 2023 por proyectos de memoria y paz en San Felipe, y participación en convocatorias distritales.</p>
-      </div>
     </div>
   </section>
 
