@@ -1093,6 +1093,33 @@
           <p>Entre cine surgió del proceso formativo de cine, priorizando las iniciativas con la comunidad y estudiantes. Para ello, se realizó un proceso de formación sostenible en módulos. Se formó a más de 70 jóvenes.</p>
         </div>
       </article>
+
+      <article class="card">
+        <img src="Taller formando unidos.png" alt="Talleres Formando Unidos Casa Cultural Memoria" />
+        <div class="card-body">
+          <span class="card-tag">2023 · Formación Artística y Set</span>
+          <h3>Talleres Formando Unidos</h3>
+          <p>Dentro de este proceso se dieron herramientas básicas para el actor en set de grabación, sus matices dependiendo del encuadre y los planos. Así mismo, en diferentes áreas artísticas.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="Taller produccion visual.png" alt="Taller de producción audiovisual Casa Cultural Memoria" />
+        <div class="card-body">
+          <span class="card-tag">2023 · Producción Audiovisual</span>
+          <h3>Taller de producción audiovisual</h3>
+          <p>El trabajo de campo dentro de la industria audiovisual es importante al momento de realizar un rodaje. Para ello, se realizan talleres inmersivos de producción de cortometrajes en donde se aprende y practica.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="Taller de actoral.png" alt="Taller actoral Casa Cultural Memoria" />
+        <div class="card-body">
+          <span class="card-tag">2023 · Artes Escénicas</span>
+          <h3>Taller actoral</h3>
+          <p>Dentro de este taller, se capacita al actor para estar alerta en escena, superar el miedo y afrontar el texto.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1135,89 +1162,3 @@
       <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer">@fundacioncasamemoria</a> ·
       <a href="https://www.tiktok.com/@casamemoria" target="_blank" rel="noopener noreferrer">@casamemoria</a>
     </p>
-  </footer>
-
-  <script>
-    (function () {
-      const MV_SLIDES = [
-        {
-          src: "titulos-humanizados.png",
-          alt: "Creación escénica y memoria comunitaria",
-          titulo: "Arte escénico y memoria viva",
-          subtitulo: "Procesos formativos y creaciones colectivas en Bogotá"
-        },
-        {
-          src: "libro.png",
-          alt: "Publicación Escribiendo Nuestras Huellas",
-          titulo: "Palabra y sanación comunitaria",
-          subtitulo: "Relatos y memorias construidas desde el territorio"
-        },
-        {
-          src: "rostros perdidos.png",
-          alt: "Memoria histórica y participación ciudadana",
-          titulo: "Verdad, cultura y reconciliación",
-          subtitulo: "Chapinero, San Felipe y Barrios Unidos"
-        }
-      ];
-
-      const track = document.getElementById("mvSliderTrack");
-      const dotsWrap = document.getElementById("mvDots");
-      const slider = document.getElementById("mvSlider");
-      const prevBtn = document.getElementById("mvPrev");
-      const nextBtn = document.getElementById("mvNext");
-
-      if (!track || !dotsWrap || !slider || MV_SLIDES.length === 0) return;
-
-      let current = 0;
-      let timer = null;
-
-      track.innerHTML = MV_SLIDES.map((s) => `
-        <div class="mv-slide">
-          <div class="mv-slide-img-wrap">
-            <img src="${s.src}" alt="${s.alt}" />
-          </div>
-          <div class="mv-slide-caption">
-            <strong>${s.titulo}</strong>
-            <span>${s.subtitulo}</span>
-          </div>
-        </div>
-      `).join("");
-
-      dotsWrap.innerHTML = MV_SLIDES.map((_, i) => `
-        <button type="button" class="mv-slider-dot${i === 0 ? " active" : ""}" aria-label="Ir a diapositiva ${i + 1}" aria-selected="${i === 0}"></button>
-      `).join("");
-
-      const dots = Array.from(dotsWrap.querySelectorAll(".mv-slider-dot"));
-
-      function goTo(index) {
-        current = (index + MV_SLIDES.length) % MV_SLIDES.length;
-        track.style.transform = `translateX(-${current * 100}%)`;
-        dots.forEach((d, i) => {
-          const active = i === current;
-          d.classList.toggle("active", active);
-          d.setAttribute("aria-selected", active);
-        });
-      }
-
-      function startAuto() {
-        stopAuto();
-        timer = setInterval(() => goTo(current + 1), 4500);
-      }
-
-      function stopAuto() {
-        if (timer) clearInterval(timer);
-      }
-
-      prevBtn.addEventListener("click", () => { goTo(current - 1); startAuto(); });
-      nextBtn.addEventListener("click", () => { goTo(current + 1); startAuto(); });
-      dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); startAuto(); }));
-
-      slider.addEventListener("mouseenter", stopAuto);
-      slider.addEventListener("mouseleave", startAuto);
-
-      startAuto();
-    })();
-  </script>
-
-</body>
-</html>
