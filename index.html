@@ -1120,6 +1120,33 @@
           <p>Dentro de este taller, se capacita al actor para estar alerta en escena, superar el miedo y afrontar el texto.</p>
         </div>
       </article>
+
+      <article class="card">
+        <img src="expo la tierra.png" alt="Expo La tierra Diego Zúñiga" />
+        <div class="card-body">
+          <span class="card-tag">2023 · Exposición de Arte</span>
+          <h3>Expo – La tierra</h3>
+          <p>La exposición de arte está inspirada en la tierra como centro de vida y de material primario, en el que se refuerza la vida, con sus formas, colores, texturas, olores y patrones de formación. Artista: Diego Zúñiga.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="cuidando e imagina.png" alt="Cuidando e imagina Casa Cultural Memoria" />
+        <div class="card-body">
+          <span class="card-tag">2023 · Artes Plásticas y Educación Ambiental</span>
+          <h3>Cuidando e imagina</h3>
+          <p>Los cursos de pintura para niños es una iniciativa con los colegios del Barrio San Felipe y Juan XXIII, en donde los profesionales en artes plásticas de Casa Memoria van a los colegios y forman a más de 100 niños, implementando por medio del arte la educación ambiental, el cuidado del hábitat, el respeto a los animales y las plantas.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <img src="Taller de montaje.png" alt="Taller de montaje Casa Cultural Memoria" />
+        <div class="card-body">
+          <span class="card-tag">2023 · Artes Escénicas</span>
+          <h3>Taller de montaje</h3>
+          <p>Este proceso formativo impactó la vida de más de 50 jóvenes de la localidad de Barrios Unidos, mediante un proceso integral y pedagógico de teatro para principiantes.</p>
+        </div>
+      </article>
     </div>
   </section>
 
@@ -1162,3 +1189,89 @@
       <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer">@fundacioncasamemoria</a> ·
       <a href="https://www.tiktok.com/@casamemoria" target="_blank" rel="noopener noreferrer">@casamemoria</a>
     </p>
+  </footer>
+
+  <script>
+    (function () {
+      const MV_SLIDES = [
+        {
+          src: "titulos-humanizados.png",
+          alt: "Creación escénica y memoria comunitaria",
+          titulo: "Arte escénico y memoria viva",
+          subtitulo: "Procesos formativos y creaciones colectivas en Bogotá"
+        },
+        {
+          src: "libro.png",
+          alt: "Publicación Escribiendo Nuestras Huellas",
+          titulo: "Palabra y sanación comunitaria",
+          subtitulo: "Relatos y memorias construidas desde el territorio"
+        },
+        {
+          src: "rostros perdidos.png",
+          alt: "Memoria histórica y participación ciudadana",
+          titulo: "Verdad, cultura y reconciliación",
+          subtitulo: "Chapinero, San Felipe y Barrios Unidos"
+        }
+      ];
+
+      const track = document.getElementById("mvSliderTrack");
+      const dotsWrap = document.getElementById("mvDots");
+      const slider = document.getElementById("mvSlider");
+      const prevBtn = document.getElementById("mvPrev");
+      const nextBtn = document.getElementById("mvNext");
+
+      if (!track || !dotsWrap || !slider || MV_SLIDES.length === 0) return;
+
+      let current = 0;
+      let timer = null;
+
+      track.innerHTML = MV_SLIDES.map((s) => `
+        <div class="mv-slide">
+          <div class="mv-slide-img-wrap">
+            <img src="${s.src}" alt="${s.alt}" />
+          </div>
+          <div class="mv-slide-caption">
+            <strong>${s.titulo}</strong>
+            <span>${s.subtitulo}</span>
+          </div>
+        </div>
+      `).join("");
+
+      dotsWrap.innerHTML = MV_SLIDES.map((_, i) => `
+        <button type="button" class="mv-slider-dot${i === 0 ? " active" : ""}" aria-label="Ir a diapositiva ${i + 1}" aria-selected="${i === 0}"></button>
+      `).join("");
+
+      const dots = Array.from(dotsWrap.querySelectorAll(".mv-slider-dot"));
+
+      function goTo(index) {
+        current = (index + MV_SLIDES.length) % MV_SLIDES.length;
+        track.style.transform = `translateX(-${current * 100}%)`;
+        dots.forEach((d, i) => {
+          const active = i === current;
+          d.classList.toggle("active", active);
+          d.setAttribute("aria-selected", active);
+        });
+      }
+
+      function startAuto() {
+        stopAuto();
+        timer = setInterval(() => goTo(current + 1), 4500);
+      }
+
+      function stopAuto() {
+        if (timer) clearInterval(timer);
+      }
+
+      prevBtn.addEventListener("click", () => { goTo(current - 1); startAuto(); });
+      nextBtn.addEventListener("click", () => { goTo(current + 1); startAuto(); });
+      dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); startAuto(); }));
+
+      slider.addEventListener("mouseenter", stopAuto);
+      slider.addEventListener("mouseleave", startAuto);
+
+      startAuto();
+    })();
+  </script>
+
+</body>
+</html>
