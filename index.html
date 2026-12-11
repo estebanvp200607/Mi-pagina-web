@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fundación Casa Cultural Memoria | Portafolio 2020–2024 en Bogotá</title>
+  <title>Fundación Casa Cultural Memoria | Portafolio 2020–2025 en Bogotá</title>
   <meta name="description" content="Portafolio de Fundación Casa Cultural Memoria en Bogotá (Chapinero y San Felipe / Barrios Unidos). Misión, visión, trayectoria, teatro, cine comunitario, escritura creativa y memoria histórica." />
   <meta name="keywords" content="Casa Cultural Memoria, Fundación Casa Cultural Memoria, misión visión trayectoria, teatro Bogotá, cine comunitario, San Felipe, Chapinero, Barrios Unidos, Rostros Perdidos, Escribiendo Nuestras Huellas, San Felipe El artista, La Comadre, Escuela de Música, Escuela de Danza, Entre Cine" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -49,7 +49,7 @@
       {
         "@type": "ListItem",
         "position": 4,
-        "name": "Proyectos 2020–2024",
+        "name": "Proyectos 2020–2025",
         "item": "https://estebanvp200607.github.io/Mi-pagina-web/#proyectos-2020-2022"
       },
       {
@@ -415,13 +415,15 @@
       aspect-ratio: 16 / 9;
       max-height: 440px;
       overflow: hidden;
-      background-color: #f3f3f3;
+      background-color: transparent;
     }
 
     .mv-slide img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
+      transform: scale(1.22);
+      transform-origin: center;
       display: block;
     }
 
@@ -549,7 +551,7 @@
       color: var(--gris);
     }
 
-    /* Proyectos 2020 - 2024 */
+    /* Proyectos 2020 - 2025 */
     .era-heading {
       font-size: 1.35rem;
       font-weight: 700;
@@ -566,17 +568,26 @@
     }
 
     .card {
-      background: var(--blanco);
+      background: transparent;
       display: flex;
       flex-direction: column;
     }
 
-    .card img {
+    .card-img-wrap {
       width: 100%;
       aspect-ratio: 4 / 3;
-      object-fit: contain;
+      overflow: hidden;
+      background-color: transparent;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.22);
+      transform-origin: center;
       display: block;
-      background-color: #f3f3f3;
+      background-color: transparent;
     }
 
     .card-body {
@@ -745,7 +756,7 @@
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#mision-vision">Misión y Visión</a></li>
           <li><a href="#trayectoria">Trayectoria</a></li>
-          <li><a href="#proyectos-2020-2022">Proyectos 2020–2024</a></li>
+          <li><a href="#proyectos-2020-2022">Proyectos 2020–2025</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
         <div class="nav-social">
@@ -772,17 +783,17 @@
       <li>›</li>
       <li><a href="#trayectoria">Trayectoria</a></li>
       <li>›</li>
-      <li><a href="#proyectos-2020-2022">Proyectos 2020–2024</a></li>
+      <li><a href="#proyectos-2020-2022">Proyectos 2020–2025</a></li>
     </ol>
   </nav>
 
   <section id="inicio" class="hero" style="border-top: none;">
     <div class="hero-content">
-      <span class="hero-kicker">Portafolio 2020 – 2024 · Chapinero · San Felipe · Barrios Unidos</span>
+      <span class="hero-kicker">Portafolio 2020 – 2025 · Chapinero · San Felipe · Barrios Unidos</span>
       <h1>Co-creación cultural, arte comunitario y memoria histórica</h1>
       <p>Recorrido de procesos artísticos, teatrales, audiovisuales y formativos con mujeres, jóvenes, comunidad LGBTIQ+ y víctimas del conflicto armado en Bogotá.</p>
       <div class="hero-buttons">
-        <a href="#proyectos-2020-2022" class="btn-solid">Ver proyectos 2020–2024</a>
+        <a href="#proyectos-2020-2022" class="btn-solid">Ver proyectos 2020–2025</a>
         <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" class="btn-outline">WhatsApp +57 321 3474836</a>
         <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer" class="btn-outline">Instagram</a>
         <a href="https://www.tiktok.com/@casamemoria" target="_blank" rel="noopener noreferrer" class="btn-outline">TikTok</a>
@@ -823,7 +834,7 @@
 
   <section id="trayectoria">
     <div class="section-title">
-      <h2>Trayectoria (2020 – 2024)</h2>
+      <h2>Trayectoria (2020 – 2025)</h2>
       <p>Espacio multicultural liderado por <strong>Jonattan Gorrin</strong>, articulando redes de artistas, gestores culturales, entidades locales y distritales.</p>
     </div>
     <div class="about-grid">
@@ -854,15 +865,15 @@
 
   <section id="proyectos-2020-2022">
     <div class="section-title">
-      <h2>Proyectos 2020 – 2024</h2>
-      <p>Exposiciones, talleres, publicaciones, festivales y procesos comunitarios registrados de 2020 a 2024.</p>
+      <h2>Proyectos 2020 – 2025</h2>
+      <p>Exposiciones, talleres, publicaciones, festivales y procesos comunitarios registrados de 2020 a 2025.</p>
     </div>
 
     <!-- 2020 -->
     <h3 class="era-heading">Proyectos 2020</h3>
     <div class="cards-grid">
       <article class="card">
-        <img src="rostros perdidos.png" alt="Expo Rostros Perdidos 2020" />
+        <div class="card-img-wrap"><img src="rostros perdidos.png" alt="Expo Rostros Perdidos 2020" /></div>
         <div class="card-body">
           <span class="card-tag">2020 · Exposición</span>
           <h3>Expo: Rostros Perdidos</h3>
@@ -871,7 +882,7 @@
       </article>
 
       <article class="card">
-        <img src="Escribiendo nuestras huellas.png" alt="Taller Escribiendo Nuestras Huellas 2020" />
+        <div class="card-img-wrap"><img src="Escribiendo nuestras huellas.png" alt="Taller Escribiendo Nuestras Huellas 2020" /></div>
         <div class="card-body">
           <span class="card-tag">2020 · Escritura Creativa</span>
           <h3>Taller: Escribiendo Nuestras Huellas</h3>
@@ -880,7 +891,7 @@
       </article>
 
       <article class="card">
-        <img src="sangre de mi sangre.png" alt="Expo Sangre de mi Sangre 2020" />
+        <div class="card-img-wrap"><img src="sangre de mi sangre.png" alt="Expo Sangre de mi Sangre 2020" /></div>
         <div class="card-body">
           <span class="card-tag">2020 · Exposición Temporal</span>
           <h3>Expo: “Sangre de mi Sangre”</h3>
@@ -893,7 +904,7 @@
     <h3 class="era-heading">Proyectos 2021</h3>
     <div class="cards-grid">
       <article class="card">
-        <img src="noche en la ventana.png" alt="Expo Noche en la Ventana 2021" />
+        <div class="card-img-wrap"><img src="noche en la ventana.png" alt="Expo Noche en la Ventana 2021" /></div>
         <div class="card-body">
           <span class="card-tag">2021 · Exposición</span>
           <h3>Expo: Noche en la Ventana</h3>
@@ -902,7 +913,7 @@
       </article>
 
       <article class="card">
-        <img src="titulos-humanizados.png" alt="Títeres Humanizados 2021" />
+        <div class="card-img-wrap"><img src="titulos-humanizados.png" alt="Títeres Humanizados 2021" /></div>
         <div class="card-body">
           <span class="card-tag">2021 · Teatro Memoria</span>
           <h3>Títeres Humanizados</h3>
@@ -911,7 +922,7 @@
       </article>
 
       <article class="card">
-        <img src="taller de dibujo.png" alt="Taller de Dibujo 2021" />
+        <div class="card-img-wrap"><img src="taller de dibujo.png" alt="Taller de Dibujo 2021" /></div>
         <div class="card-body">
           <span class="card-tag">2021 · Artes Plásticas</span>
           <h3>Taller de Dibujo</h3>
@@ -920,7 +931,7 @@
       </article>
 
       <article class="card">
-        <img src="expresion-del-cuerpo.png" alt="Expresión del Cuerpo 2021" />
+        <div class="card-img-wrap"><img src="expresion-del-cuerpo.png" alt="Expresión del Cuerpo 2021" /></div>
         <div class="card-body">
           <span class="card-tag">2021 · Exposición</span>
           <h3>Expresión del Cuerpo</h3>
@@ -929,7 +940,7 @@
       </article>
 
       <article class="card">
-        <img src="taller-del-perdon.png" alt="Taller del Perdón 2021" />
+        <div class="card-img-wrap"><img src="taller-del-perdon.png" alt="Taller del Perdón 2021" /></div>
         <div class="card-body">
           <span class="card-tag">2021 · Memoria y Reconciliación</span>
           <h3>Taller del Perdón</h3>
@@ -938,7 +949,7 @@
       </article>
 
       <article class="card">
-        <img src="noches de memoria.png" alt="Noches de Memoria 2021" />
+        <div class="card-img-wrap"><img src="noches de memoria.png" alt="Noches de Memoria 2021" /></div>
         <div class="card-body">
           <span class="card-tag">2021 · Encuentros Virtuales</span>
           <h3>Noches de Memoria</h3>
@@ -951,7 +962,7 @@
     <h3 class="era-heading">Proyectos 2021 – 2022</h3>
     <div class="cards-grid">
       <article class="card">
-        <img src="libro.png" alt="Portada libro Escribiendo Nuestras Huellas 20" />
+        <div class="card-img-wrap"><img src="libro.png" alt="Portada libro Escribiendo Nuestras Huellas 20" /></div>
         <div class="card-body">
           <span class="card-tag">2021–2022 · Libro</span>
           <h3>Libro: “Escribiendo Nuestras Huellas”</h3>
@@ -960,7 +971,7 @@
       </article>
 
       <article class="card">
-        <img src="san felipe el artista.png" alt="Obra de teatro San Felipe – El artista 2021-2022" />
+        <div class="card-img-wrap"><img src="san felipe el artista.png" alt="Obra de teatro San Felipe – El artista 2021-2022" /></div>
         <div class="card-body">
           <span class="card-tag">2021–2022 · Obra de Teatro</span>
           <h3>Obra de Teatro: “San Felipe – El artista”</h3>
@@ -970,7 +981,7 @@
       </article>
 
       <article class="card">
-        <img src="la comadre.png" alt="Obra de teatro La Comadre" />
+        <div class="card-img-wrap"><img src="la comadre.png" alt="Obra de teatro La Comadre" /></div>
         <div class="card-body">
           <span class="card-tag">2021–2022 · Obra de Teatro</span>
           <h3>Obra de Teatro: “La Comadre”</h3>
@@ -979,7 +990,7 @@
       </article>
 
       <article class="card">
-        <img src="escuela-de-musica.png" alt="Escuela de Música Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="escuela-de-musica.png" alt="Escuela de Música Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2021–2022 · Proceso Formativo</span>
           <h3>Escuela de Música</h3>
@@ -988,7 +999,7 @@
       </article>
 
       <article class="card">
-        <img src="Escuela de Danza.png" alt="Escuela de Danza Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Escuela de Danza.png" alt="Escuela de Danza Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2021–2022 · Proceso Formativo</span>
           <h3>Escuela de Danza</h3>
@@ -997,7 +1008,7 @@
       </article>
 
       <article class="card">
-        <img src="Taller de cine.png" alt="Taller de Cine Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Taller de cine.png" alt="Taller de Cine Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2021–2022 · Audiovisual</span>
           <h3>Taller de Cine</h3>
@@ -1006,7 +1017,7 @@
       </article>
 
       <article class="card">
-        <img src="Entre Cine.png" alt="Taller de Actuación Entre Cine" />
+        <div class="card-img-wrap"><img src="Entre Cine.png" alt="Taller de Actuación Entre Cine" /></div>
         <div class="card-body">
           <span class="card-tag">2021–2022 · “Entre Cine”</span>
           <h3>Taller de Actuación</h3>
@@ -1019,7 +1030,7 @@
     <h3 class="era-heading">Proyectos 2022</h3>
     <div class="cards-grid">
       <article class="card">
-        <img src="grupo-teatro-memoria.png" alt="Grupo de Teatro Memoria 2022" />
+        <div class="card-img-wrap"><img src="grupo-teatro-memoria.png" alt="Grupo de Teatro Memoria 2022" /></div>
         <div class="card-body">
           <span class="card-tag">2022 · Artes Escénicas</span>
           <h3>Grupo de Teatro “Memoria”</h3>
@@ -1028,7 +1039,7 @@
       </article>
 
       <article class="card">
-        <img src="taller-escritura-creativa.png" alt="Taller de Escritura Creativa Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="taller-escritura-creativa.png" alt="Taller de Escritura Creativa Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2022 · Formación Literaria</span>
           <h3>Taller de escritura creativa</h3>
@@ -1037,7 +1048,7 @@
       </article>
 
       <article class="card">
-        <img src="El mundo de los emoticones.png" alt="Emoticón project PROCEDA San Felipe" />
+        <div class="card-img-wrap"><img src="El mundo de los emoticones.png" alt="Emoticón project PROCEDA San Felipe" /></div>
         <div class="card-body">
           <span class="card-tag">2022 · Educación Ambiental (PROCEDA)</span>
           <h3>Emoticón project</h3>
@@ -1046,7 +1057,7 @@
       </article>
 
       <article class="card">
-        <img src="Festival navideño memoria.png" alt="Festival Navideño San Felipe 2022" />
+        <div class="card-img-wrap"><img src="Festival navideño memoria.png" alt="Festival Navideño San Felipe 2022" /></div>
         <div class="card-body">
           <span class="card-tag">2022 · Festival Multicultural</span>
           <h3>Festival Navideño – San Felipe</h3>
@@ -1055,7 +1066,7 @@
       </article>
 
       <article class="card">
-        <img src="viejoteca.png" alt="Viejoteca adulto mayor Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="viejoteca.png" alt="Viejoteca adulto mayor Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2022 · Adulto Mayor y Recreación</span>
           <h3>Viejoteca</h3>
@@ -1064,7 +1075,7 @@
       </article>
 
       <article class="card">
-        <img src="circulo de memoria.png" alt="Círculos de memoria Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Circuito%20memoria.png" alt="Círculos de memoria Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2022 · Participación y Memoria</span>
           <h3>Círculos de memoria</h3>
@@ -1077,7 +1088,7 @@
     <h3 class="era-heading">Proyectos 2023</h3>
     <div class="cards-grid">
       <article class="card">
-        <img src="Festival de las artes.png" alt="Festival de las Artes-San Felipe 2023" />
+        <div class="card-img-wrap"><img src="Festival de las artes.png" alt="Festival de las Artes-San Felipe 2023" /></div>
         <div class="card-body">
           <span class="card-tag">2023 · Festival Cultural</span>
           <h3>Festival de las Artes-San Felipe</h3>
@@ -1086,7 +1097,7 @@
       </article>
 
       <article class="card">
-        <img src="Taller entre cine.png" alt="Taller Entre cine Casa Cultural Memoria 2023" />
+        <div class="card-img-wrap"><img src="Taller entre cine.png" alt="Taller Entre cine Casa Cultural Memoria 2023" /></div>
         <div class="card-body">
           <span class="card-tag">2023 · Formación Audiovisual</span>
           <h3>Taller “Entre cine”</h3>
@@ -1095,7 +1106,7 @@
       </article>
 
       <article class="card">
-        <img src="Taller formando unidos.png" alt="Talleres Formando Unidos Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Taller formando unidos.png" alt="Talleres Formando Unidos Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2023 · Formación Artística y Set</span>
           <h3>Talleres Formando Unidos</h3>
@@ -1104,7 +1115,7 @@
       </article>
 
       <article class="card">
-        <img src="Taller produccion visual.png" alt="Taller de producción audiovisual Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Taller produccion visual.png" alt="Taller de producción audiovisual Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2023 · Producción Audiovisual</span>
           <h3>Taller de producción audiovisual</h3>
@@ -1113,7 +1124,7 @@
       </article>
 
       <article class="card">
-        <img src="Taller de actoral.png" alt="Taller actoral Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Taller de actoral.png" alt="Taller actoral Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2023 · Artes Escénicas</span>
           <h3>Taller actoral</h3>
@@ -1122,7 +1133,7 @@
       </article>
 
       <article class="card">
-        <img src="expo la tierra.png" alt="Expo La tierra Diego Zúñiga" />
+        <div class="card-img-wrap"><img src="expo la tierra.png" alt="Expo La tierra Diego Zúñiga" /></div>
         <div class="card-body">
           <span class="card-tag">2023 · Exposición de Arte</span>
           <h3>Expo – La tierra</h3>
@@ -1131,7 +1142,7 @@
       </article>
 
       <article class="card">
-        <img src="cuidando e imagina.png" alt="Cuidando e imagina Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="cuidando e imagina.png" alt="Cuidando e imagina Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2023 · Artes Plásticas y Educación Ambiental</span>
           <h3>Cuidando e imagina</h3>
@@ -1140,7 +1151,7 @@
       </article>
 
       <article class="card">
-        <img src="Taller de montaje.png" alt="Taller de montaje Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Taller de montaje.png" alt="Taller de montaje Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2023 · Artes Escénicas</span>
           <h3>Taller de montaje</h3>
@@ -1153,7 +1164,7 @@
     <h3 class="era-heading">Proyectos 2024</h3>
     <div class="cards-grid">
       <article class="card">
-        <img src="Cultura fest.png" alt="Cultura Fest Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Cultura fest.png" alt="Cultura Fest Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Festival Juvenil</span>
           <h3>Cultura Fest</h3>
@@ -1162,7 +1173,7 @@
       </article>
 
       <article class="card">
-        <img src="El artista.png" alt="Festival San Felipe El Artista Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="El artista.png" alt="Festival San Felipe El Artista Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Festival Cultural</span>
           <h3>Festival San Felipe El Artista</h3>
@@ -1171,7 +1182,7 @@
       </article>
 
       <article class="card">
-        <img src="el dia que regresen.png" alt="Serie de TV El Día Que Regresen Canal 13 y MinTIC" />
+        <div class="card-img-wrap"><img src="el dia que regresen.png" alt="Serie de TV El Día Que Regresen Canal 13 y MinTIC" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Serie de TV · Canal 13 y MinTIC</span>
           <h3>Serie de TV: El Día Que Regresen</h3>
@@ -1180,7 +1191,7 @@
       </article>
 
       <article class="card">
-        <img src="Renacer.png" alt="Cortometraje Renacer Canal 13 y MinTIC" />
+        <div class="card-img-wrap"><img src="Renacer.png" alt="Cortometraje Renacer Canal 13 y MinTIC" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Cortometraje · Canal 13 y MinTIC</span>
           <h3>Cortometraje: Renacer</h3>
@@ -1189,7 +1200,7 @@
       </article>
 
       <article class="card">
-        <img src="musica.png" alt="Escuela de Música Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="musica.png" alt="Escuela de Música Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Formación Musical</span>
           <h3>Escuela de Música</h3>
@@ -1198,7 +1209,7 @@
       </article>
 
       <article class="card">
-        <img src="El principito.png" alt="Festival El Principito Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="El principito.png" alt="Festival El Principito Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Festival Infantil y Familiar</span>
           <h3>Festival: El Principito</h3>
@@ -1207,7 +1218,7 @@
       </article>
 
       <article class="card">
-        <img src="circuito elemental.png" alt="Cirquito Elemental Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="circuito elemental.png" alt="Cirquito Elemental Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Teatro Infantil y Circo Sensorial</span>
           <h3>Cirquito Elemental</h3>
@@ -1216,7 +1227,7 @@
       </article>
 
       <article class="card">
-        <img src="circuito en calle.png" alt="Cirquito En Calle Casa Cultural Memoria y Colectivo Identidades" />
+        <div class="card-img-wrap"><img src="circuito en calle.png" alt="Cirquito En Calle Casa Cultural Memoria y Colectivo Identidades" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Arte Comunitario e Infancia</span>
           <h3>Cirquito En Calle</h3>
@@ -1225,7 +1236,7 @@
       </article>
 
       <article class="card">
-        <img src="25 n.png" alt="25N Mujer en Paz Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="25 n.png" alt="25N Mujer en Paz Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Memoria, Música y Poesía</span>
           <h3>25N - MUJER EN PAZ</h3>
@@ -1234,7 +1245,7 @@
       </article>
 
       <article class="card">
-        <img src="mujeres en memoria.png" alt="Podcast Mujeres en Memoria Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="mujeres en memoria.png" alt="Podcast Mujeres en Memoria Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Podcast y Memoria Histórica</span>
           <h3>Podcast: Mujeres en Memoria</h3>
@@ -1243,7 +1254,7 @@
       </article>
 
       <article class="card">
-        <img src="Arte y Transformación Social.png" alt="Teatro Memoria Arte y Transformación Social" />
+        <div class="card-img-wrap"><img src="Arte y Transformación Social.png" alt="Teatro Memoria Arte y Transformación Social" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Teatro Callejero y Espacio Público</span>
           <h3>Teatro Memoria: Arte y Transformación Social</h3>
@@ -1252,7 +1263,7 @@
       </article>
 
       <article class="card">
-        <img src="magica navidad.png" alt="Teatro Mágica Navidad Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="magica navidad.png" alt="Teatro Mágica Navidad Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Teatro Navideño Familiar</span>
           <h3>TEATRO: MÁGICA NAVIDAD</h3>
@@ -1261,7 +1272,7 @@
       </article>
 
       <article class="card">
-        <img src="Orgullo LGBTIQ+.png" alt="Orgullo LGBTIQ+ en el barrio 7 de Agosto Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Orgullo LGBTIQ+.png" alt="Orgullo LGBTIQ+ en el barrio 7 de Agosto Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Diversidad y Performance</span>
           <h3>Orgullo LGBTIQ+</h3>
@@ -1270,36 +1281,40 @@
       </article>
 
       <article class="card">
-        <img src="novenas navideñas.png" alt="Novenas Navideñas Alcaldía de Barrios Unidos y Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="novenas navideñas.png" alt="Novenas Navideñas Alcaldía de Barrios Unidos y Casa Cultural Memoria" /></div>
         <div class="card-body">
           <span class="card-tag">2024 · Música y Tradición Navideña</span>
           <h3>Novenas Navideñas</h3>
           <p>Casa Memoria participó activamente en las Novenas de Navidad organizadas por la Alcaldía de Barrios Unidos, llevando alegría y música a la comunidad con sus diversos grupos musicales. Los sonidos de Carranga, Vallenato, Salsa y Mariachi llenaron el ambiente de tradición y celebración, creando un espacio para compartir y disfrutar en familia. A través de la música, Casa Memoria promovió el espíritu navideño, fortaleciendo los lazos comunitarios y haciendo de cada noche un momento especial para recordar.</p>
         </div>
       </article>
+    </div>
 
+    <!-- 2025 -->
+    <h3 class="era-heading">Proyectos 2025</h3>
+    <div class="cards-grid">
       <article class="card">
-        <img src="Salón de baile emo.png" alt="Ball Room - Emo Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Sal%C3%B3n%20de%20baile%20emo.png" alt="Ball Room - Emo Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2024 · Diversidad, Danza y Expresión</span>
+          <span class="card-tag">2025 · Diversidad, Danza y Expresión</span>
           <h3>Ball Room - Emo</h3>
           <p>La comunidad LGBTIQ+ resignificó su identidad y libertad en un Ballroom de temática emo, donde pasarelas, bailes, poemas y arengas se convirtieron en actos de expresión y resistencia. Entre estética oscura y emoción desbordante, cada presentación desafió estereotipos y celebró la diversidad. Más que un evento, fue un manifiesto de orgullo, donde el arte se alzó como herramienta de transformación y reivindicación. Se impacto 250 personas.</p>
         </div>
       </article>
 
       <article class="card">
-        <img src="Ruta 44.png" alt="Festival Ruta 44 - Volver a la tierra Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="Ruta 44.png" alt="Festival Ruta 44 - Volver a la tierra Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2024 · Festival y Teatro de Memoria</span>
+          <span class="card-tag">2025 · Festival y Teatro de Memoria</span>
           <h3>Festival Ruta 44 - Volver a la tierra</h3>
           <p>El Festival Rutta 44 se consolidó como un espacio de encuentro comunitario y colectivo, donde el arte se convirtió en una herramienta de memoria y transformación. En esta edición, Casa Cultural Memoria fue aliada clave con la presentación de la obra Volver a la Tierra: Memorias del Desplazamiento y Restitución de Tierras. A través del teatro, se narraron historias de desarraigo y resistencia, visibilizando las luchas por la recuperación del territorio y la identidad. La puesta en escena conmovió al público, fortaleciendo el compromiso con la memoria, el cuidado de la tierra y la justicia social.</p>
         </div>
       </article>
 
       <article class="card">
-        <img src="dos.png" alt="Obra: Dos Casa Cultural Memoria" />
+        <div class="card-img-wrap"><img src="dos.png" alt="Obra: Dos Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2024 · Performance Experimental y Teatro</span>
+          <span class="card-tag">2025 · Performance Experimental y Teatro</span>
           <h3>Obra: Dos</h3>
           <p>Un performance experimental que te hará cuestionar la existencia, el ser y el amor. En este monólogo que rompe la cuarta pared, el protagonista invita al espectador a una introspección única, fusionando ciencia, comedia negra y drama con dosis de suspenso, una experiencia escénica con un acercamiento al cannabis.</p>
         </div>
