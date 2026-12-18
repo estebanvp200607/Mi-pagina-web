@@ -684,17 +684,25 @@
       margin-top: 0.85rem;
     }
 
+    .bts-section { scroll-margin-top: 90px; }
+
     .bts-thumb {
       border: 2px solid transparent;
       padding: 0;
       background: none;
       cursor: pointer;
-      aspect-ratio: 1 / 1;
-      overflow: hidden;
+      text-align: left;
+      font: inherit;
     }
 
     .bts-thumb.active {
       border-color: #000;
+    }
+
+    .bts-thumb-img {
+      display: block;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
     }
 
     .bts-thumb img {
@@ -702,6 +710,15 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .bts-thumb-text {
+      display: block;
+      padding: 0.3rem 0.35rem 0.4rem;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      font-weight: 600;
+      color: var(--negro);
     }
 
     @media (max-width: 700px) {
@@ -843,6 +860,7 @@
           <li><a href="#mision-vision">Misión y Visión</a></li>
           <li><a href="#trayectoria">Trayectoria</a></li>
           <li><a href="#proyectos-2020-2022">Proyectos 2020–2026</a></li>
+          <li><a href="#detras-camaras-renacer">Detrás de cámaras · Renacer</a></li>
           <li><a href="#muestras-exposiciones">Muestras y Exposiciones</a></li>
           <li><a href="#contacto">Contacto</a></li>
         </ul>
@@ -871,6 +889,8 @@
       <li><a href="#trayectoria">Trayectoria</a></li>
       <li>›</li>
       <li><a href="#proyectos-2020-2022">Proyectos 2020–2026</a></li>
+      <li>›</li>
+      <li><a href="#detras-camaras-renacer">Detrás de cámaras · Renacer</a></li>
       <li>›</li>
       <li><a href="#muestras-exposiciones">Muestras y Exposiciones</a></li>
     </ol>
@@ -1395,22 +1415,28 @@
 
       <div class="bts-thumbs" role="tablist" aria-label="Fotos detrás de cámaras de Renacer">
         <button type="button" class="bts-thumb active" data-src="./renacer-bts-01.png" data-caption="Claqueta, cámara en rig y dirección en locación">
-          <img src="./renacer-bts-01.png" alt="Foto 1 detrás de cámaras Renacer" />
+          <span class="bts-thumb-img"><img src="./renacer-bts-01.png" alt="Foto 1 detrás de cámaras Renacer" /></span>
+          <span class="bts-thumb-text">1. Claqueta y dirección</span>
         </button>
         <button type="button" class="bts-thumb" data-src="./renacer-bts-02.png" data-caption="Dirección y actores en el altar">
-          <img src="./renacer-bts-02.png" alt="Foto 2 detrás de cámaras Renacer" />
+          <span class="bts-thumb-img"><img src="./renacer-bts-02.png" alt="Foto 2 detrás de cámaras Renacer" /></span>
+          <span class="bts-thumb-text">2. Dirección en el altar</span>
         </button>
         <button type="button" class="bts-thumb" data-src="./renacer-bts-03.png" data-caption="Equipo de luces, sonido y cámara en banca">
-          <img src="./renacer-bts-03.png" alt="Foto 3 detrás de cámaras Renacer" />
+          <span class="bts-thumb-img"><img src="./renacer-bts-03.png" alt="Foto 3 detrás de cámaras Renacer" /></span>
+          <span class="bts-thumb-text">3. Luces, sonido y cámara</span>
         </button>
         <button type="button" class="bts-thumb" data-src="./renacer-bts-04.png" data-caption="Maquillaje y preparación de elenco en set">
-          <img src="./renacer-bts-04.png" alt="Foto 4 detrás de cámaras Renacer" />
+          <span class="bts-thumb-img"><img src="./renacer-bts-04.png" alt="Foto 4 detrás de cámaras Renacer" /></span>
+          <span class="bts-thumb-text">4. Maquillaje del elenco</span>
         </button>
         <button type="button" class="bts-thumb" data-src="./renacer-bts-05.png" data-caption="Rodaje en exterior con reflector y reparto">
-          <img src="./renacer-bts-05.png" alt="Foto 5 detrás de cámaras Renacer" />
+          <span class="bts-thumb-img"><img src="./renacer-bts-05.png" alt="Foto 5 detrás de cámaras Renacer" /></span>
+          <span class="bts-thumb-text">5. Rodaje en exterior</span>
         </button>
         <button type="button" class="bts-thumb" data-src="./renacer-bts-06.png" data-caption="Monitoreo de toma con audífonos y estabilizador">
-          <img src="./renacer-bts-06.png" alt="Foto 6 detrás de cámaras Renacer" />
+          <span class="bts-thumb-img"><img src="./renacer-bts-06.png" alt="Foto 6 detrás de cámaras Renacer" /></span>
+          <span class="bts-thumb-text">6. Monitoreo de toma</span>
         </button>
       </div>
     </div>
@@ -1760,6 +1786,7 @@
           btn.addEventListener("click", () => {
             mainImg.src = btn.dataset.src;
             caption.textContent = btn.dataset.caption;
+            mainImg.alt = btn.dataset.caption + " — detrás de cámaras del cortometraje Renacer";
             thumbs.forEach((t) => t.classList.remove("active"));
             btn.classList.add("active");
           });
