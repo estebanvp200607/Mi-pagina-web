@@ -627,6 +627,89 @@
       margin-bottom: 0;
     }
 
+    /* Detrás de cámaras: Cortometraje Renacer */
+    .bts-section {
+      border: 1px solid var(--borde);
+      background: var(--blanco);
+      padding: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .bts-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-bottom: 0.35rem;
+    }
+
+    .bts-header h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.35rem;
+      color: var(--negro);
+    }
+
+    .bts-header p {
+      color: var(--gris);
+      margin-bottom: 1.1rem;
+    }
+
+    .bts-stage {
+      border: 1px solid var(--borde);
+      background: #000;
+    }
+
+    .bts-stage img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .bts-caption {
+      background: #fff;
+      color: #000;
+      padding: 0.65rem 0.9rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border-top: 1px solid var(--borde);
+    }
+
+    .bts-thumbs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .bts-thumb {
+      border: 2px solid transparent;
+      padding: 0;
+      background: none;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+    }
+
+    .bts-thumb.active {
+      border-color: #000;
+    }
+
+    .bts-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 700px) {
+      .bts-thumbs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
     /* Contacto */
     .contact-wrapper {
       border: 1px solid var(--borde);
@@ -1297,6 +1380,41 @@
       </article>
     </div>
 
+    <!-- Detrás de cámaras: Cortometraje Renacer -->
+    <div id="detras-camaras-renacer" class="bts-section">
+      <div class="bts-header">
+        <span class="bts-tag">2024 · Canal 13 y MinTIC · Historias del Cambio</span>
+        <h3>Detrás de cámaras — Cortometraje Renacer</h3>
+        <p>Registro de rodaje, dirección, iluminación, sonido y puesta en escena en locación.</p>
+      </div>
+
+      <div class="bts-stage">
+        <img id="btsMainImg" src="renacer-bts-01.jpg" alt="Claqueta y rodaje en iglesia del cortometraje Renacer" />
+        <div id="btsCaption" class="bts-caption">Claqueta, cámara en rig y dirección en locación</div>
+      </div>
+
+      <div class="bts-thumbs" role="tablist" aria-label="Fotos detrás de cámaras de Renacer">
+        <button type="button" class="bts-thumb active" data-src="renacer-bts-01.jpg" data-caption="Claqueta, cámara en rig y dirección en locación">
+          <img src="renacer-bts-01.jpg" alt="Foto 1 detrás de cámaras Renacer" />
+        </button>
+        <button type="button" class="bts-thumb" data-src="renacer-bts-02.jpg" data-caption="Dirección y actores en el altar">
+          <img src="renacer-bts-02.jpg" alt="Foto 2 detrás de cámaras Renacer" />
+        </button>
+        <button type="button" class="bts-thumb" data-src="renacer-bts-03.jpg" data-caption="Equipo de luces, sonido y cámara en banca">
+          <img src="renacer-bts-03.jpg" alt="Foto 3 detrás de cámaras Renacer" />
+        </button>
+        <button type="button" class="bts-thumb" data-src="renacer-bts-04.jpg" data-caption="Maquillaje y preparación de elenco en set">
+          <img src="renacer-bts-04.jpg" alt="Foto 4 detrás de cámaras Renacer" />
+        </button>
+        <button type="button" class="bts-thumb" data-src="renacer-bts-05.jpg" data-caption="Rodaje en exterior con reflector y reparto">
+          <img src="renacer-bts-05.jpg" alt="Foto 5 detrás de cámaras Renacer" />
+        </button>
+        <button type="button" class="bts-thumb" data-src="renacer-bts-06.jpg" data-caption="Monitoreo de toma con audífonos y estabilizador">
+          <img src="renacer-bts-06.jpg" alt="Foto 6 detrás de cámaras Renacer" />
+        </button>
+      </div>
+    </div>
+
     <!-- 2025 -->
     <h3 class="era-heading">Proyectos 2025</h3>
     <div class="cards-grid">
@@ -1583,56 +1701,70 @@
       const prevBtn = document.getElementById("mvPrev");
       const nextBtn = document.getElementById("mvNext");
 
-      if (!track || !dotsWrap || !slider || MV_SLIDES.length === 0) return;
+      if (track && dotsWrap && slider && MV_SLIDES.length > 0) {
+        let current = 0;
+        let timer = null;
 
-      let current = 0;
-      let timer = null;
-
-      track.innerHTML = MV_SLIDES.map((s) => `
-        <div class="mv-slide">
-          <div class="mv-slide-img-wrap">
-            <img src="${s.src}" alt="${s.alt}" />
+        track.innerHTML = MV_SLIDES.map((s) => `
+          <div class="mv-slide">
+            <div class="mv-slide-img-wrap">
+              <img src="${s.src}" alt="${s.alt}" />
+            </div>
+            <div class="mv-slide-caption">
+              <strong>${s.titulo}</strong>
+              <span>${s.subtitulo}</span>
+            </div>
           </div>
-          <div class="mv-slide-caption">
-            <strong>${s.titulo}</strong>
-            <span>${s.subtitulo}</span>
-          </div>
-        </div>
-      `).join("");
+        `).join("");
 
-      dotsWrap.innerHTML = MV_SLIDES.map((_, i) => `
-        <button type="button" class="mv-slider-dot${i === 0 ? " active" : ""}" aria-label="Ir a diapositiva ${i + 1}" aria-selected="${i === 0}"></button>
-      `).join("");
+        dotsWrap.innerHTML = MV_SLIDES.map((_, i) => `
+          <button type="button" class="mv-slider-dot${i === 0 ? " active" : ""}" aria-label="Ir a diapositiva ${i + 1}" aria-selected="${i === 0}"></button>
+        `).join("");
 
-      const dots = Array.from(dotsWrap.querySelectorAll(".mv-slider-dot"));
+        const dots = Array.from(dotsWrap.querySelectorAll(".mv-slider-dot"));
 
-      function goTo(index) {
-        current = (index + MV_SLIDES.length) % MV_SLIDES.length;
-        track.style.transform = `translateX(-${current * 100}%)`;
-        dots.forEach((d, i) => {
-          const active = i === current;
-          d.classList.toggle("active", active);
-          d.setAttribute("aria-selected", active);
+        function goTo(index) {
+          current = (index + MV_SLIDES.length) % MV_SLIDES.length;
+          track.style.transform = `translateX(-${current * 100}%)`;
+          dots.forEach((d, i) => {
+            const active = i === current;
+            d.classList.toggle("active", active);
+            d.setAttribute("aria-selected", active);
+          });
+        }
+
+        function startAuto() {
+          stopAuto();
+          timer = setInterval(() => goTo(current + 1), 4500);
+        }
+
+        function stopAuto() {
+          if (timer) clearInterval(timer);
+        }
+
+        prevBtn.addEventListener("click", () => { goTo(current - 1); startAuto(); });
+        nextBtn.addEventListener("click", () => { goTo(current + 1); startAuto(); });
+        dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); startAuto(); }));
+
+        slider.addEventListener("mouseenter", stopAuto);
+        slider.addEventListener("mouseleave", startAuto);
+
+        startAuto();
+      }
+
+      const mainImg = document.getElementById("btsMainImg");
+      const caption = document.getElementById("btsCaption");
+      const thumbs = document.querySelectorAll(".bts-thumb");
+      if (mainImg && caption && thumbs.length > 0) {
+        thumbs.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            mainImg.src = btn.dataset.src;
+            caption.textContent = btn.dataset.caption;
+            thumbs.forEach((t) => t.classList.remove("active"));
+            btn.classList.add("active");
+          });
         });
       }
-
-      function startAuto() {
-        stopAuto();
-        timer = setInterval(() => goTo(current + 1), 4500);
-      }
-
-      function stopAuto() {
-        if (timer) clearInterval(timer);
-      }
-
-      prevBtn.addEventListener("click", () => { goTo(current - 1); startAuto(); });
-      nextBtn.addEventListener("click", () => { goTo(current + 1); startAuto(); });
-      dots.forEach((d, i) => d.addEventListener("click", () => { goTo(i); startAuto(); }));
-
-      slider.addEventListener("mouseenter", stopAuto);
-      slider.addEventListener("mouseleave", startAuto);
-
-      startAuto();
     })();
   </script>
 
