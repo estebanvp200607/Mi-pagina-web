@@ -658,7 +658,42 @@
     .bts-stage {
       border: 1px solid var(--borde);
       background: #000;
+      position: relative;
     }
+
+    .bts-arrow {
+      position: absolute;
+      top: 40%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border: 1px solid #000;
+      background: rgba(255, 255, 255, 0.92);
+      color: #000;
+      font-size: 1.7rem;
+      line-height: 1;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .bts-arrow:hover { background: #000; color: #fff; }
+    .bts-arrow.prev { left: 0.6rem; }
+    .bts-arrow.next { right: 0.6rem; }
+
+    .bts-count {
+      position: absolute;
+      top: 0.6rem;
+      right: 0.6rem;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      z-index: 2;
+    }
+
+    .bts-caption strong { display: block; }
+    .bts-caption span { display: block; font-weight: 400; color: #444; margin-top: 0.15rem; }
 
     .bts-stage img {
       width: 100%;
@@ -1405,36 +1440,39 @@
       <div class="bts-header">
         <span class="bts-tag">2024 · Canal 13 y MinTIC · Historias del Cambio</span>
         <h3>Detrás de cámaras — Cortometraje Renacer</h3>
-        <p>Registro de rodaje, dirección, iluminación, sonido y puesta en escena en locación.</p>
+        <p>Un recorrido en seis fotos por el rodaje del cortometraje Renacer: dirección, luces, sonido, maquillaje y puesta en escena en locación.</p>
       </div>
 
       <div class="bts-stage">
         <img id="btsMainImg" src="./renacer-bts-01.png" alt="Claqueta y rodaje en iglesia del cortometraje Renacer" />
-        <div id="btsCaption" class="bts-caption">Claqueta, cámara en rig y dirección en locación</div>
+        <button type="button" class="bts-arrow prev" id="btsPrev" aria-label="Foto anterior">‹</button>
+        <button type="button" class="bts-arrow next" id="btsNext" aria-label="Foto siguiente">›</button>
+        <span class="bts-count" id="btsCount">1 / 6</span>
+        <div class="bts-caption"><strong id="btsCaption">Claqueta, cámara en rig y dirección en locación</strong><span id="btsDesc">Una claqueta marca el inicio de la toma mientras el equipo prepara la cámara y la dirección en locación.</span></div>
       </div>
 
       <div class="bts-thumbs" role="tablist" aria-label="Fotos detrás de cámaras de Renacer">
-        <button type="button" class="bts-thumb active" data-src="./renacer-bts-01.png" data-caption="Claqueta, cámara en rig y dirección en locación">
+        <button type="button" class="bts-thumb active" data-src="./renacer-bts-01.png" data-caption="Claqueta, cámara en rig y dirección en locación" data-desc="Una claqueta marca el inicio de la toma mientras el equipo prepara la cámara y la dirección en locación.">
           <span class="bts-thumb-img"><img src="./renacer-bts-01.png" alt="Foto 1 detrás de cámaras Renacer" /></span>
           <span class="bts-thumb-text">1. Claqueta y dirección</span>
         </button>
-        <button type="button" class="bts-thumb" data-src="./renacer-bts-02.png" data-caption="Dirección y actores en el altar">
+        <button type="button" class="bts-thumb" data-src="./renacer-bts-02.png" data-caption="Dirección y actores en el altar" data-desc="El director guía a los actores frente al altar, uno de los espacios principales del rodaje.">
           <span class="bts-thumb-img"><img src="./renacer-bts-02.png" alt="Foto 2 detrás de cámaras Renacer" /></span>
           <span class="bts-thumb-text">2. Dirección en el altar</span>
         </button>
-        <button type="button" class="bts-thumb" data-src="./renacer-bts-03.png" data-caption="Equipo de luces, sonido y cámara en banca">
+        <button type="button" class="bts-thumb" data-src="./renacer-bts-03.png" data-caption="Equipo de luces, sonido y cámara en banca" data-desc="Luces, sonido y cámara trabajan en conjunto en la banca para dejar lista cada escena.">
           <span class="bts-thumb-img"><img src="./renacer-bts-03.png" alt="Foto 3 detrás de cámaras Renacer" /></span>
           <span class="bts-thumb-text">3. Luces, sonido y cámara</span>
         </button>
-        <button type="button" class="bts-thumb" data-src="./renacer-bts-04.png" data-caption="Maquillaje y preparación de elenco en set">
+        <button type="button" class="bts-thumb" data-src="./renacer-bts-04.png" data-caption="Maquillaje y preparación de elenco en set" data-desc="Antes de grabar, el equipo de maquillaje prepara al elenco en el set.">
           <span class="bts-thumb-img"><img src="./renacer-bts-04.png" alt="Foto 4 detrás de cámaras Renacer" /></span>
           <span class="bts-thumb-text">4. Maquillaje del elenco</span>
         </button>
-        <button type="button" class="bts-thumb" data-src="./renacer-bts-05.png" data-caption="Rodaje en exterior con reflector y reparto">
+        <button type="button" class="bts-thumb" data-src="./renacer-bts-05.png" data-caption="Rodaje en exterior con reflector y reparto" data-desc="Parte del rodaje se hizo al aire libre, con reflector y reparto en escena.">
           <span class="bts-thumb-img"><img src="./renacer-bts-05.png" alt="Foto 5 detrás de cámaras Renacer" /></span>
           <span class="bts-thumb-text">5. Rodaje en exterior</span>
         </button>
-        <button type="button" class="bts-thumb" data-src="./renacer-bts-06.png" data-caption="Monitoreo de toma con audífonos y estabilizador">
+        <button type="button" class="bts-thumb" data-src="./renacer-bts-06.png" data-caption="Monitoreo de toma con audífonos y estabilizador" data-desc="Con audífonos y estabilizador, el equipo revisa cada toma mientras se graba.">
           <span class="bts-thumb-img"><img src="./renacer-bts-06.png" alt="Foto 6 detrás de cámaras Renacer" /></span>
           <span class="bts-thumb-text">6. Monitoreo de toma</span>
         </button>
@@ -1798,16 +1836,39 @@
 
       const mainImg = document.getElementById("btsMainImg");
       const caption = document.getElementById("btsCaption");
-      const thumbs = document.querySelectorAll(".bts-thumb");
+      const desc = document.getElementById("btsDesc");
+      const count = document.getElementById("btsCount");
+      const thumbs = Array.from(document.querySelectorAll(".bts-thumb"));
       if (mainImg && caption && thumbs.length > 0) {
-        thumbs.forEach((btn) => {
-          btn.addEventListener("click", () => {
-            mainImg.src = btn.dataset.src;
-            caption.textContent = btn.dataset.caption;
-            mainImg.alt = btn.dataset.caption + " — detrás de cámaras del cortometraje Renacer";
-            thumbs.forEach((t) => t.classList.remove("active"));
-            btn.classList.add("active");
-          });
+        let cur = 0;
+        const goTo = (i) => {
+          cur = (i + thumbs.length) % thumbs.length;
+          const b = thumbs[cur];
+          mainImg.src = b.dataset.src;
+          mainImg.alt = b.dataset.caption + " — detrás de cámaras del cortometraje Renacer";
+          caption.textContent = b.dataset.caption;
+          if (desc) desc.textContent = b.dataset.desc || "";
+          if (count) count.textContent = (cur + 1) + " / " + thumbs.length;
+          thumbs.forEach((t) => t.classList.remove("active"));
+          b.classList.add("active");
+        };
+        thumbs.forEach((btn, i) => btn.addEventListener("click", () => goTo(i)));
+        const prev = document.getElementById("btsPrev");
+        const next = document.getElementById("btsNext");
+        if (prev) prev.addEventListener("click", () => goTo(cur - 1));
+        if (next) next.addEventListener("click", () => goTo(cur + 1));
+        const stage = document.querySelector(".bts-stage");
+        let x0 = null;
+        stage.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+        stage.addEventListener("touchend", (e) => {
+          if (x0 === null) return;
+          const dx = e.changedTouches[0].clientX - x0;
+          if (Math.abs(dx) > 40) goTo(cur + (dx < 0 ? 1 : -1));
+          x0 = null;
+        });
+        document.getElementById("detras-camaras-renacer").addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") goTo(cur - 1);
+          if (e.key === "ArrowRight") goTo(cur + 1);
         });
       }
     })();
@@ -1815,4 +1876,3 @@
 
 </body>
 </html>
-    
