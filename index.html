@@ -203,6 +203,33 @@
       text-underline-offset: 4px;
     }
 
+    .menu-toggle { display: none; background: none; border: 1px solid var(--negro); color: var(--negro); font: inherit; font-weight: 700; font-size: 0.9rem; padding: 0.45rem 0.8rem; cursor: pointer; }
+    .main-nav ul { align-items: center; }
+    .has-sub { position: relative; }
+    .submenu { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; flex-direction: column; gap: 0; background: var(--blanco); border: 1px solid var(--borde); box-shadow: 0 10px 24px rgba(0,0,0,0.12); padding: 0.4rem 0; z-index: 1100; }
+    .submenu li a { display: block; text-align: left; padding: 0.5rem 1rem; white-space: nowrap; }
+    .submenu li a:hover { background: #f2f2f2; text-decoration: none; }
+    .has-sub:hover > .submenu, .has-sub.open > .submenu, .has-sub:focus-within > .submenu { display: flex; }
+    .era-heading, .bts-section, section { scroll-margin-top: 90px; }
+    @media all {
+      .menu-toggle { display: inline-block; }
+      .main-nav { display: none; width: 100%; flex-wrap: nowrap; flex-direction: column; align-items: stretch; }
+      .main-nav .nav-social { padding: 0.8rem 0.2rem 0.2rem; }
+      .main-nav.open { display: flex; }
+      .main-nav ul { flex-direction: column; align-items: stretch; gap: 0; }
+      .main-nav ul > li > a { display: block; padding: 0.7rem 0.2rem; border-bottom: 1px solid var(--borde); }
+      .submenu { position: static; box-shadow: none; border: 0; border-left: 3px solid var(--negro); margin: 0.2rem 0 0.4rem 0.6rem; padding: 0; min-width: 0; }
+      .has-sub:hover > .submenu, .has-sub:focus-within > .submenu { display: none; }
+      .has-sub.open > .submenu { display: flex; }
+      .has-sub.open > .submenu { display: flex; }
+      .submenu li a { border-bottom: 0 !important; padding: 0.45rem 0.8rem; }
+    }
+
+    @media (min-width: 861px) {
+      .nav-container { flex-wrap: nowrap; }
+      .main-nav { position: absolute; top: 100%; right: 1.5rem; width: 320px; background: var(--blanco); border: 1px solid var(--borde); box-shadow: 0 12px 28px rgba(0,0,0,0.14); padding: 0.6rem 1rem 1rem; max-height: calc(100vh - 100px); overflow-y: auto; }
+    }
+
     .nav-social {
       display: flex;
       align-items: center;
@@ -889,12 +916,25 @@
           <small>Bogotá · Chapinero · San Felipe · Barrios Unidos</small>
         </div>
       </a>
-      <nav aria-label="Navegación principal">
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">☰ Menú</button>
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
         <ul>
           <li><a href="#inicio">Inicio</a></li>
           <li><a href="#mision-vision">Misión y Visión</a></li>
           <li><a href="#trayectoria">Trayectoria</a></li>
-          <li><a href="#proyectos-2020-2022">Proyectos 2020–2026</a></li>
+          <li class="has-sub">
+            <a href="#proyectos-2020-2022" class="sub-toggle" id="subToggle" aria-haspopup="true" aria-expanded="false">Proyectos 2020–2026 <span aria-hidden="true">▾</span></a>
+            <ul class="submenu" id="submenu">
+              <li><a href="#proyectos-2020">2020</a></li>
+              <li><a href="#proyectos-2021">2021</a></li>
+              <li><a href="#proyectos-2021-2022">2021 – 2022</a></li>
+              <li><a href="#proyectos-2022">2022</a></li>
+              <li><a href="#proyectos-2023">2023</a></li>
+              <li><a href="#proyectos-2024">2024</a></li>
+              <li><a href="#proyectos-2025">2025</a></li>
+              <li><a href="#proyectos-2026">2026</a></li>
+            </ul>
+          </li>
           <li><a href="#detras-camaras-renacer">Detrás de cámaras · Renacer</a></li>
           <li><a href="#muestras-exposiciones">Muestras y Exposiciones</a></li>
           <li><a href="#contacto">Contacto</a></li>
@@ -1015,7 +1055,7 @@
     </div>
 
     <!-- 2020 -->
-    <h3 class="era-heading">Proyectos 2020</h3>
+    <h3 class="era-heading" id="proyectos-2020">Proyectos 2020</h3>
     <div class="cards-grid">
       <article class="card">
         <div class="card-img-wrap"><img src="rostros perdidos.png" alt="Expo Rostros Perdidos 2020" /></div>
@@ -1046,7 +1086,7 @@
     </div>
 
     <!-- 2021 -->
-    <h3 class="era-heading">Proyectos 2021</h3>
+    <h3 class="era-heading" id="proyectos-2021">Proyectos 2021</h3>
     <div class="cards-grid">
       <article class="card">
         <div class="card-img-wrap"><img src="noche en la ventana.png" alt="Expo Noche en la Ventana 2021" /></div>
@@ -1104,7 +1144,7 @@
     </div>
 
     <!-- 2021 - 2022 -->
-    <h3 class="era-heading">Proyectos 2021 – 2022</h3>
+    <h3 class="era-heading" id="proyectos-2021-2022">Proyectos 2021 – 2022</h3>
     <div class="cards-grid">
       <article class="card">
         <div class="card-img-wrap"><img src="libro.png" alt="Portada libro Escribiendo Nuestras Huellas 20" /></div>
@@ -1172,7 +1212,7 @@
     </div>
 
     <!-- 2022 -->
-    <h3 class="era-heading">Proyectos 2022</h3>
+    <h3 class="era-heading" id="proyectos-2022">Proyectos 2022</h3>
     <div class="cards-grid">
       <article class="card">
         <div class="card-img-wrap"><img src="grupo-teatro-memoria.png" alt="Grupo de Teatro Memoria 2022" /></div>
@@ -1230,7 +1270,7 @@
     </div>
 
     <!-- 2023 -->
-    <h3 class="era-heading">Proyectos 2023</h3>
+    <h3 class="era-heading" id="proyectos-2023">Proyectos 2023</h3>
     <div class="cards-grid">
       <article class="card">
         <div class="card-img-wrap"><img src="Festival de las artes.png" alt="Festival de las Artes-San Felipe 2023" /></div>
@@ -1306,7 +1346,7 @@
     </div>
 
     <!-- 2024 -->
-    <h3 class="era-heading">Proyectos 2024</h3>
+    <h3 class="era-heading" id="proyectos-2024">Proyectos 2024</h3>
     <div class="cards-grid">
       <article class="card">
         <div class="card-img-wrap"><img src="Cultura fest.png" alt="Cultura Fest Casa Cultural Memoria" /></div>
@@ -1480,7 +1520,7 @@
     </div>
 
     <!-- 2025 -->
-    <h3 class="era-heading">Proyectos 2025</h3>
+    <h3 class="era-heading" id="proyectos-2025">Proyectos 2025</h3>
     <div class="cards-grid">
       <article class="card">
         <div class="card-img-wrap"><img src="salon-baile-emo.png" alt="Ball Room - Emo Casa Cultural Memoria" /></div>
@@ -1547,7 +1587,7 @@
     </div>
 
     <!-- 2026 -->
-    <h3 class="era-heading">Proyectos 2026</h3>
+    <h3 class="era-heading" id="proyectos-2026">Proyectos 2026</h3>
     <div class="cards-grid">
       <article class="card">
         <div class="card-img-wrap"><img src="sin%20filtro.png" alt="Obra Voces sin filtro Casa Cultural Memoria" /></div>
@@ -1871,8 +1911,34 @@
           if (e.key === "ArrowRight") goTo(cur + 1);
         });
       }
+
+      // Menú desplegable
+      const mToggle = document.getElementById("menuToggle");
+      const mNav = document.getElementById("mainNav");
+      const subLi = document.querySelector(".has-sub");
+      const subBtn = document.getElementById("subToggle");
+      if (mToggle && mNav) {
+        mToggle.addEventListener("click", () => {
+          const o = mNav.classList.toggle("open");
+          mToggle.setAttribute("aria-expanded", o);
+        });
+        mNav.querySelectorAll("a").forEach((a) => a.addEventListener("click", (e) => {
+          if (a === subBtn) return;
+          mNav.classList.remove("open"); mToggle.setAttribute("aria-expanded", "false");
+          if (subLi) subLi.classList.remove("open");
+        }));
+      }
+      if (subLi && subBtn) {
+        subBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const o = subLi.classList.toggle("open"); subBtn.setAttribute("aria-expanded", o);
+        });
+        document.addEventListener("click", (e) => { if (!mNav.contains(e.target) && !mToggle.contains(e.target)) { mNav.classList.remove("open"); mToggle.setAttribute("aria-expanded", "false"); } });
+        document.addEventListener("keydown", (e) => { if (e.key === "Escape") { subLi.classList.remove("open"); mNav.classList.remove("open"); mToggle.setAttribute("aria-expanded", "false"); } });
+      }
     })();
   </script>
 
 </body>
 </html>
+   
