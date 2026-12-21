@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+  <script>document.documentElement.classList.add("js");</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Fundación Casa Cultural Memoria | Portafolio 2020–2026 en Bogotá</title>
@@ -229,6 +230,51 @@
       .nav-container { flex-wrap: nowrap; }
       .main-nav { position: absolute; top: 100%; right: 1.5rem; width: 320px; background: var(--blanco); border: 1px solid var(--borde); box-shadow: 0 12px 28px rgba(0,0,0,0.14); padding: 0.6rem 1rem 1rem; max-height: calc(100vh - 100px); overflow-y: auto; }
     }
+
+
+    /* Vistas (cada opción del menú muestra solo su contenido) */
+    .js [data-view] { display: none; }
+    .js [data-view].active { display: block; }
+    .year-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.5rem; }
+    .year-tab { background: var(--blanco); color: var(--negro); border: 1px solid var(--negro); font: inherit; font-weight: 700; font-size: 0.9rem; padding: 0.5rem 1rem; cursor: pointer; }
+    .year-tab:hover, .year-tab.active { background: var(--negro); color: var(--blanco); }
+    .home-stats { margin-bottom: 2rem; }
+    .home-sub { font-size: 1.3rem; margin: 2rem 0 1rem; }
+    .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+    .tile { display: block; border: 1px solid var(--borde); background: var(--blanco); padding: 1.2rem; text-decoration: none; color: var(--negro); transition: transform .2s, box-shadow .2s; }
+    .tile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(0,0,0,0.1); border-color: var(--negro); }
+    .tile strong { display: block; font-size: 1.05rem; margin-bottom: 0.25rem; }
+    .tile strong::after { content: " →"; }
+    .tile span { color: var(--gris); font-size: 0.92rem; }
+    .main-nav a[aria-current="page"], .submenu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+
+
+    /* Proyectos: lista tipo galería */
+    .prog-h { font-size: 1.9rem; margin: 2.8rem 0 0.2rem; }
+    .prog-n { color: var(--gris); margin-bottom: 0.6rem; }
+    [data-view="proyectos"] .era-heading { font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.08em; border-bottom: 2px solid var(--negro); margin: 2rem 0 0; }
+    [data-view="proyectos"] .cards-grid { display: block; }
+    [data-view="proyectos"] .card { display: grid; grid-template-columns: 220px 1fr; gap: 0.4rem 2rem; padding: 1.3rem 0; border: 0; border-bottom: 1px solid var(--borde); cursor: pointer; box-shadow: none; transform: none; }
+    [data-view="proyectos"] .card:hover { background: #f7f7f7; }
+    [data-view="proyectos"] .card-img-wrap { display: none; }
+    [data-view="proyectos"] .card-body { display: contents; padding: 0; }
+    [data-view="proyectos"] .card-tag { grid-column: 1; grid-row: 1 / span 3; align-self: start; background: none; padding: 0; margin: 0.25rem 0 0; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris); }
+    [data-view="proyectos"] .card-body h3 { grid-column: 2; margin: 0; font-size: 1.35rem; text-transform: none; }
+    [data-view="proyectos"] .card-body p { grid-column: 2; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--gris); }
+    .leer-mas { grid-column: 2; font-weight: 700; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-family: inherit; color: var(--negro); width: max-content; }
+    @media (max-width: 700px) {
+      [data-view="proyectos"] .card { grid-template-columns: 1fr; }
+      [data-view="proyectos"] .card-tag, [data-view="proyectos"] .card-body h3, [data-view="proyectos"] .card-body p, .leer-mas { grid-column: 1; grid-row: auto; }
+    }
+    .vis { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 2000; }
+    .vis.open { display: flex; }
+    .vis-box { background: var(--blanco); max-width: 980px; width: 100%; max-height: 92vh; overflow-y: auto; display: grid; grid-template-columns: 1.1fr 1fr; position: relative; }
+    .vis-box img { width: 100%; height: 100%; max-height: 92vh; object-fit: contain; background: #111; display: block; }
+    .vis-txt { padding: 2rem; }
+    .vis-txt .vis-tag { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris); }
+    .vis-txt h3 { font-size: 1.7rem; margin: 0.4rem 0 0.8rem; text-transform: none; }
+    .vis-x { position: absolute; top: 0.5rem; right: 0.6rem; width: 40px; height: 40px; border: 1px solid var(--negro); background: var(--blanco); font-size: 1.4rem; cursor: pointer; z-index: 2; }
+    @media (max-width: 760px) { .vis-box { grid-template-columns: 1fr; } .vis-box img { max-height: 45vh; } }
 
     .nav-social {
       display: flex;
@@ -954,39 +1000,42 @@
     </div>
   </header>
 
-  <!-- Barra visual de migas de pan -->
-  <nav class="breadcrumbs-bar" aria-label="Migas de pan">
-    <ol>
-      <li><a href="#inicio">Fundación Casa Cultural Memoria</a></li>
-      <li>›</li>
-      <li><a href="#mision-vision">Misión y Visión</a></li>
-      <li>›</li>
-      <li><a href="#trayectoria">Trayectoria</a></li>
-      <li>›</li>
-      <li><a href="#proyectos-2020-2022">Proyectos 2020–2026</a></li>
-      <li>›</li>
-      <li><a href="#detras-camaras-renacer">Detrás de cámaras · Renacer</a></li>
-      <li>›</li>
-      <li><a href="#muestras-exposiciones">Muestras y Exposiciones</a></li>
-    </ol>
-  </nav>
 
-  <section id="inicio" class="hero" style="border-top: none;">
+  <section id="inicio" class="hero" data-view="inicio" style="border-top: none;">
     <div class="hero-content">
       <span class="hero-kicker">Portafolio 2020 – 2026 · Chapinero · San Felipe · Barrios Unidos</span>
       <h1>Co-creación cultural, arte comunitario y memoria histórica</h1>
       <p>Recorrido de procesos artísticos, teatrales, audiovisuales y formativos con mujeres, jóvenes, comunidad LGBTIQ+ y víctimas del conflicto armado en Bogotá.</p>
       <div class="hero-buttons">
-        <a href="#proyectos-2020-2022" class="btn-solid">Ver proyectos 2020–2026</a>
-        <a href="#muestras-exposiciones" class="btn-outline">Muestras y Exposiciones</a>
-        <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" class="btn-outline">WhatsApp +57 321 347 4836</a>
-        <a href="https://www.instagram.com/fundacioncasamemoria/" target="_blank" rel="noopener noreferrer" class="btn-outline">Instagram</a>
-        <a href="https://www.tiktok.com/@casamemoria" target="_blank" rel="noopener noreferrer" class="btn-outline">TikTok</a>
+        <a href="#proyectos-2020-2022" class="btn-solid">Ver proyectos</a>
+        <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" class="btn-outline">Escríbenos por WhatsApp</a>
       </div>
     </div>
   </section>
 
-  <section id="mision-vision">
+  <section id="inicio-resumen" data-view="inicio">
+    <div class="section-title">
+      <h2>Lo más importante</h2>
+      <p>Promovemos la co-creación cultural, el arte comunitario y la memoria histórica en Bogotá, con enfoque diferencial.</p>
+    </div>
+    <div class="stats-grid home-stats">
+      <div class="stat-box"><strong>+1.250</strong><span>Personas formadas en procesos artísticos</span></div>
+      <div class="stat-box"><strong>+10</strong><span>Festivales y muestras artísticas</span></div>
+      <div class="stat-box"><strong>+450</strong><span>Participantes en talleres de cine y actuación</span></div>
+      <div class="stat-box"><strong>6</strong><span>Circuitos teatrales</span></div>
+    </div>
+    <h3 class="home-sub">Explora la página</h3>
+    <div class="tiles">
+      <a class="tile" href="#mision-vision"><strong>Misión y Visión</strong><span>Quiénes somos y hacia dónde vamos.</span></a>
+      <a class="tile" href="#trayectoria"><strong>Trayectoria</strong><span>Nuestro recorrido y cifras de impacto.</span></a>
+      <a class="tile" href="#proyectos-2020-2022"><strong>Proyectos 2020–2026</strong><span>La cartelera de proyectos, año por año.</span></a>
+      <a class="tile" href="#detras-camaras-renacer"><strong>Detrás de cámaras · Renacer</strong><span>Fotos del rodaje del cortometraje.</span></a>
+      <a class="tile" href="#muestras-exposiciones"><strong>Muestras y Exposiciones</strong><span>Exposiciones y encuentros culturales.</span></a>
+      <a class="tile" href="#contacto"><strong>Contacto</strong><span>Visítanos o escríbenos.</span></a>
+    </div>
+  </section>
+
+  <section id="mision-vision" data-view="mision-vision">
     <div class="section-title">
       <h2>Misión y Visión</h2>
       <p>Identidad institucional y propósito cultural de la Fundación Casa Cultural Memoria en Bogotá.</p>
@@ -1017,7 +1066,7 @@
     </div>
   </section>
 
-  <section id="trayectoria">
+  <section id="trayectoria" data-view="trayectoria">
     <div class="section-title">
       <h2>Trayectoria (2020 – 2026)</h2>
       <p>Espacio multicultural liderado por <strong>Jonattan Gorrin</strong>, articulando redes de artistas, gestores culturales, entidades locales y distritales.</p>
@@ -1048,304 +1097,148 @@
     </div>
   </section>
 
-  <section id="proyectos-2020-2022">
+  <section id="proyectos-2020-2022" data-view="proyectos">
     <div class="section-title">
       <h2>Proyectos 2020 – 2026</h2>
       <p>Exposiciones, talleres, publicaciones, festivales y procesos comunitarios registrados de 2020 a 2026.</p>
     </div>
+    <div class="year-tabs" role="tablist" aria-label="Ir a un año"><button type="button" class="year-tab" data-year="2026">2026</button><button type="button" class="year-tab" data-year="2025">2025</button><button type="button" class="year-tab" data-year="2024">2024</button><button type="button" class="year-tab" data-year="2023">2023</button><button type="button" class="year-tab" data-year="2022">2022</button><button type="button" class="year-tab" data-year="2021-2022">2021 – 2022</button><button type="button" class="year-tab" data-year="2021">2021</button><button type="button" class="year-tab" data-year="2020">2020</button></div>
 
-    <!-- 2020 -->
-    <h3 class="era-heading" id="proyectos-2020">Proyectos 2020</h3>
+    <h2 class="prog-h">En sala</h2>
+    <p class="prog-n">Lo más reciente de la programación.</p>
+    <!-- 2026 -->
+    <div class="year-block" data-year="2026">
+    <h3 class="era-heading" id="proyectos-2026">Proyectos 2026</h3>
     <div class="cards-grid">
       <article class="card">
-        <div class="card-img-wrap"><img src="rostros perdidos.png" alt="Expo Rostros Perdidos 2020" /></div>
+        <div class="card-img-wrap"><img src="sin%20filtro.png" alt="Obra Voces sin filtro Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2020 · Exposición</span>
-          <h3>Expo: Rostros Perdidos</h3>
-          <p>Arte comunitario con víctimas de Barrios Unidos plasmando en trozos de tela y papel los rostros perdidos de la guerra colombiana.</p>
+          <span class="card-tag">2026 · Obra de Teatro</span>
+          <h3>OBRA: VOCES SIN FILTRO</h3>
+          <p>Obra de teatro que re-significa las luchas laborales de las mujeres trans de Colombia y visibiliza sus historias.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="card-img-wrap"><img src="Escribiendo nuestras huellas.png" alt="Taller Escribiendo Nuestras Huellas 2020" /></div>
+        <div class="card-img-wrap"><img src="al%20barrio.png" alt="Taller de Cine al Barrio Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2020 · Escritura Creativa</span>
-          <h3>Taller: Escribiendo Nuestras Huellas</h3>
-          <p>Escritura creativa para reconstruir la memoria histórica; proyecto de Presupuestos Participativos con la Alcaldía Local de Barrios Unidos y la Unidad de Víctimas.</p>
+          <span class="card-tag">2026 · Cine y Actuación</span>
+          <h3>TALLER DE CINE AL BARRIO</h3>
+          <p>Fortaleció la expresión juvenil, la memoria social y la cultura de paz en contextos escolares y comunitarios, a través del proceso formativo “Cine al Barrio”, enfocado en cine y actuación, impactando a 60 participantes de la localidad de Barrios Unidos, durante cuatro meses, con el propósito de generar productos audiovisuales.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="card-img-wrap"><img src="sangre de mi sangre.png" alt="Expo Sangre de mi Sangre 2020" /></div>
+        <div class="card-img-wrap"><img src="imaginarios%20divergentes.png" alt="Taller Imaginarios Divergentes IDARTES Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2020 · Exposición Temporal</span>
-          <h3>Expo: “Sangre de mi Sangre”</h3>
-          <p>Exposición temporal de la artista Virginia Di Lauro sobre el impacto de la violencia en los campos colombianos, con apoyo de cooperación internacional latinoamericana.</p>
+          <span class="card-tag">2026 · Formación Artística · Apoyada por IDARTES</span>
+          <h3>TALLER: IMAGINARIOS DIVERGENTES</h3>
+          <p>El proyecto "Imaginarios Divergentes" orientado a la formación artística, la expresión identitaria y la participación cultural de personas LGBTIQ+ en la localidad de Barrios Unidos, a través de un taller de 30 horas en actuación y arte drag, que capacitó a 20 participantes, promoviendo la diversidad, el pensamiento crítico y la apropiación del territorio mediante prácticas culturales inclusivas. Apoyada por el IDARTES.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="circuito%20memoria%204.0.png" alt="Circuito Memoria 4.0 Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2026 · Programación y Circulación</span>
+          <h3>CIRCUITO MEMORIA 4.0</h3>
+          <p>Circuito Memoria 4.0 es un modelo cultural innovador y sostenible que impulsa la programación artística, formativa y de circulación en la Casa Cultural Memoria, un espacio dedicado a la reconstrucción de la memoria de las víctimas y la formación en cultura y paz dentro del Distrito Cultural San Felipe. Realizado con el apoyo de Bogotá 24/7, Secretaría de Cultura y Distritos Creativos.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Los%20Amores%20Raros.png" alt="Circuito Memoria: Lxs Amores Raros" /></div>
+        <div class="card-body">
+          <span class="card-tag">2026 · CIRCUITO MEMORIA</span>
+          <h3>Circuito Memoria: Lxs Amores Raros</h3>
+          <p>Evento realizado el sábado 19 de septiembre de 2026 de 3:00 p. m. a 9:00 p. m. en Queerma (Cra. 24 #83-15, Bogotá). La pieza cuenta con una ilustración central de dos personas abrazándose junto a una mariposa y anuncia una jornada artística con club de dibujo, exposición guiada, <em>stand-up comedy</em>, <em>drag show</em> y <em>DJ set</em>.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="se-cancela-la-novena.png" alt="Se Cancela la Novena - Show de comedia con Luvona y Akira" /></div>
+        <div class="card-body">
+          <span class="card-tag">2026 · Show de Comedia · 12 de diciembre</span>
+          <h3>SE CANCELA LA NOVENA</h3>
+          <p>Show especial de comedia decembrina presentado por <strong>Luvona</strong> y <strong>Akira</strong> en la Sede Cultural San Felipe de Casa Cultural Memoria (Calle 72A # 20A-65, Bogotá). Sábado 12 de diciembre de 2026 a las 7:30 p. m. · Cover: $30.000.</p>
         </div>
       </article>
     </div>
+    </div>
 
-    <!-- 2021 -->
-    <h3 class="era-heading" id="proyectos-2021">Proyectos 2021</h3>
+    <h2 class="prog-h">Archivo</h2>
+    <p class="prog-n">Proyectos anteriores, del más reciente al más antiguo.</p>
+    <!-- 2025 -->
+    <div class="year-block" data-year="2025">
+    <h3 class="era-heading" id="proyectos-2025">Proyectos 2025</h3>
     <div class="cards-grid">
       <article class="card">
-        <div class="card-img-wrap"><img src="noche en la ventana.png" alt="Expo Noche en la Ventana 2021" /></div>
+        <div class="card-img-wrap"><img src="salon-baile-emo.png" alt="Ball Room - Emo Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2021 · Exposición</span>
-          <h3>Expo: Noche en la Ventana</h3>
-          <p>Proyecto de co-creación comunitaria con las madres víctimas de la localidad, acompañada de la artista Angie Jacome. Dentro de este proceso se reflejó las noches en la ventana de las madres que esperan a sus hijos, esposos, hermanos, amigos.</p>
+          <span class="card-tag">2025 · Diversidad, Danza y Expresión</span>
+          <h3>Ball Room - Emo</h3>
+          <p>La comunidad LGBTIQ+ resignificó su identidad y libertad en un Ballroom de temática emo, donde pasarelas, bailes, poemas y arengas se convirtieron en actos de expresión y resistencia. Entre estética oscura y emoción desbordante, cada presentación desafió estereotipos y celebró la diversidad. Más que un evento, fue un manifiesto de orgullo, donde el arte se alzó como herramienta de transformación y reivindicación. Se impacto 250 personas.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="card-img-wrap"><img src="titulos-humanizados.png" alt="Títeres Humanizados 2021" /></div>
+        <div class="card-img-wrap"><img src="Ruta 44.png" alt="Festival Ruta 44 - Volver a la tierra Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2021 · Teatro Memoria</span>
-          <h3>Títeres Humanizados</h3>
-          <p>Espectáculo de títeres y teatro dirigido por el Teatro Memoria, surge de un proceso formativo integral con jóvenes de la localidad que les permite crear desde la imaginación e improvisación para la construcción colectiva.</p>
+          <span class="card-tag">2025 · Festival y Teatro de Memoria</span>
+          <h3>Festival Ruta 44 - Volver a la tierra</h3>
+          <p>El Festival Rutta 44 se consolidó como un espacio de encuentro comunitario y colectivo, donde el arte se convirtió en una herramienta de memoria y transformación. En esta edición, Casa Cultural Memoria fue aliada clave con la presentación de la obra Volver a la Tierra: Memorias del Desplazamiento y Restitución de Tierras. A través del teatro, se narraron historias de desarraigo y resistencia, visibilizando las luchas por la recuperación del territorio y la identidad. La puesta en escena conmovió al público, fortaleciendo el compromiso con la memoria, el cuidado de la tierra y la justicia social.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="card-img-wrap"><img src="taller de dibujo.png" alt="Taller de Dibujo 2021" /></div>
+        <div class="card-img-wrap"><img src="dos.png" alt="Obra: Dos Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2021 · Artes Plásticas</span>
-          <h3>Taller de Dibujo</h3>
-          <p>El Taller de Dibujo es un proceso formativo continuo enfocado a jóvenes de la localidad en donde permite el intercambio de conocimiento y las técnicas, jugando con lo no convencional y la creación colectiva partiendo de una palabra, imagen o cosa.</p>
+          <span class="card-tag">2025 · Performance Experimental y Teatro</span>
+          <h3>Obra: Dos</h3>
+          <p>Un performance experimental que te hará cuestionar la existencia, el ser y el amor. En este monólogo que rompe la cuarta pared, el protagonista invita al espectador a una introspección única, fusionando ciencia, comedia negra y drama con dosis de suspenso, una experiencia escénica con un acercamiento al cannabis.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="card-img-wrap"><img src="expresion-del-cuerpo.png" alt="Expresión del Cuerpo 2021" /></div>
+        <div class="card-img-wrap"><img src="circuito%20memoria%203.0.png" alt="Circuito Memoria 3.0 Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2021 · Exposición</span>
-          <h3>Expresión del Cuerpo</h3>
-          <p>Taller de teatro y expresión corporal que articula la danza, el cuerpo y la voz como unisono en tiempos de pandemia, en donde es necesario mirarnos a los ojos e imaginar las boca.</p>
+          <span class="card-tag">2025 · Programación y Circulación</span>
+          <h3>Circuito Memoria 3.0</h3>
+          <p>Circuito Memoria 3.0 es un modelo cultural innovador y sostenible que impulsa la programación artística, formativa y de circulación en la Casa Cultural Memoria, un espacio dedicado a la reconstrucción de la memoria de las víctimas y la formación en cultura y paz dentro del Distrito Cultural San Felipe. Realizado con el apoyo de Bogotá 24/7, Secretaría de Cultura y Distritos Creativos.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="card-img-wrap"><img src="taller-del-perdon.png" alt="Taller del Perdón 2021" /></div>
+        <div class="card-img-wrap"><img src="treintona%20soltera.png" alt="Noches de Akira Drag Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2021 · Memoria y Reconciliación</span>
-          <h3>Taller del Perdón</h3>
-          <p>Este taller está enfocado en atender a mujeres de la localidad de Barrios Unidos pertenecientes a un hecho de violencia, en acompañamiento con la Unidad de Víctimas. Se realizó en Casa Cultural Memoria con el apoyo de la Unidad de Víctimas.</p>
+          <span class="card-tag">2025 · Diversidad y Drag</span>
+          <h3>Noches de Akira Drag</h3>
+          <p>Las Noches de Akira Drag son eventos culturales de la comunidad drag en Bogotá que se realizan dos veces al mes en Casa Memoria, donde artistas presentan shows que promueven la diversidad, el talento local y el encuentro comunitario.</p>
         </div>
       </article>
 
       <article class="card">
-        <div class="card-img-wrap"><img src="noches de memoria.png" alt="Noches de Memoria 2021" /></div>
+        <div class="card-img-wrap"><img src="gatitas%20en%20el%20cielo.png" alt="Gatitas en el cielo Casa Cultural Memoria" /></div>
         <div class="card-body">
-          <span class="card-tag">2021 · Encuentros Virtuales</span>
-          <h3>Noches de Memoria</h3>
-          <p>Noches de Memoria es una iniciativa que permite generar encuentros cada 15 días mediante Google Meet, en el cual se comparten textos, historias y procesos comunitarios enfocados a víctimas; posteriormente se edita la grabación y se envía por WhatsApp.</p>
+          <span class="card-tag">2025 · Creación Escénica y Cultural</span>
+          <h3>Gatitas en el cielo</h3>
+          <p>Propuesta escénica y cultural de la Fundación Casa Cultural Memoria que impulsa la expresión artística, la puesta en escena y el encuentro comunitario en Bogotá.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="consejeros%20clacp.png" alt="Consejeros CLACP - Fundación Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2025 · Participación Cultural · CLACP</span>
+          <h3>Consejeros CLACP</h3>
+          <p>Participación y articulación en el Consejo Local de Arte, Cultura y Patrimonio (CLACP), fortaleciendo la incidencia comunitaria, las redes culturales y la defensa de los derechos culturales en el territorio.</p>
         </div>
       </article>
     </div>
-
-    <!-- 2021 - 2022 -->
-    <h3 class="era-heading" id="proyectos-2021-2022">Proyectos 2021 – 2022</h3>
-    <div class="cards-grid">
-      <article class="card">
-        <div class="card-img-wrap"><img src="libro.png" alt="Portada libro Escribiendo Nuestras Huellas 20" /></div>
-        <div class="card-body">
-          <span class="card-tag">2021–2022 · Libro</span>
-          <h3>Libro: “Escribiendo Nuestras Huellas”</h3>
-          <p>El libro "Escribiendo Nuestras Huellas" surgió como una manifestación tangible de los resultados del taller homónimo organizado por la Casa Cultural Memoria. Este libro representa la recopilación de las historias, experiencias y creaciones literarias de los participantes en el taller, que se centró en la escritura como una forma de expresión y sanación.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="san felipe el artista.png" alt="Obra de teatro San Felipe – El artista 2021-2022" /></div>
-        <div class="card-body">
-          <span class="card-tag">2021–2022 · Obra de Teatro</span>
-          <h3>Obra de Teatro: “San Felipe – El artista”</h3>
-          <p>“San Felipe – El artista” es una obra de teatro que describe la visita del curador y anfitrión del dios del Arte que supervisará la reinvención de los artistas terrenales en tiempos de pandemia. Esta pieza teatral se desarrolla en 5 actos, en donde relata la vida de los artistas llevándonos desde la comedia al drama y de allí a una catarsis emocional de la descripción del arte en su máxima expresión.</p>
-          <p>Esta obra articula en un montaje escénico las obras o productos culturales de los artistas aliados de la localidad de Barrios Unidos.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="la comadre.png" alt="Obra de teatro La Comadre" /></div>
-        <div class="card-body">
-          <span class="card-tag">2021–2022 · Obra de Teatro</span>
-          <h3>Obra de Teatro: “La Comadre”</h3>
-          <p>El Teatro Memoria presentó la tragicomedia “La Comadre”, que narra la historia de una familia y sus problemas dentro de una casa tradicional.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="escuela-de-musica.png" alt="Escuela de Música Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2021–2022 · Proceso Formativo</span>
-          <h3>Escuela de Música</h3>
-          <p>La Casa Cultural Memoria abarca diferentes procesos formativos en las áreas de cultura, impactando a los niños y jóvenes de la localidad y permitiendo un espacio de aprendizaje, creación y participación.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Escuela de Danza.png" alt="Escuela de Danza Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2021–2022 · Proceso Formativo</span>
-          <h3>Escuela de Danza</h3>
-          <p>La Casa Cultural Memoria abarca diferentes procesos formativos en las áreas de cultura, impactando a los niños y jóvenes de la localidad y permitiendo un espacio de aprendizaje, creación y participación.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Taller de cine.png" alt="Taller de Cine Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2021–2022 · Audiovisual</span>
-          <h3>Taller de Cine</h3>
-          <p>El Taller de Cine es un espacio de formación y creación, desde la teoría hasta la práctica. Los estudiantes adquieren herramientas del lenguaje audiovisual y las aplican a sus trabajos culturales.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Entre Cine.png" alt="Taller de Actuación Entre Cine" /></div>
-        <div class="card-body">
-          <span class="card-tag">2021–2022 · “Entre Cine”</span>
-          <h3>Taller de Actuación</h3>
-          <p>El Taller de Actuación permite conocer el arte de la interpretación desde sus técnicas, sus maestros, sus formas y matices. Dentro de este proceso formativo integral y continuo se han tenido grandes invitados de la televisión y el teatro.</p>
-        </div>
-      </article>
-    </div>
-
-    <!-- 2022 -->
-    <h3 class="era-heading" id="proyectos-2022">Proyectos 2022</h3>
-    <div class="cards-grid">
-      <article class="card">
-        <div class="card-img-wrap"><img src="grupo-teatro-memoria.png" alt="Grupo de Teatro Memoria 2022" /></div>
-        <div class="card-body">
-          <span class="card-tag">2022 · Artes Escénicas</span>
-          <h3>Grupo de Teatro “Memoria”</h3>
-          <p>Desde el año 2022 se consolidó el salón multifuncional de la Casa Memoria. Con ello surgió el Grupo de Teatro “Memoria”, presentando más de 10 obras de teatro durante el 2022.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="taller-escritura-creativa.png" alt="Taller de Escritura Creativa Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2022 · Formación Literaria</span>
-          <h3>Taller de escritura creativa</h3>
-          <p>La gestión emocional para la escritura creativa es el uso de la palabra para conectar con los sentimientos que produce un texto.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="El mundo de los emoticones.png" alt="Emoticón project PROCEDA San Felipe" /></div>
-        <div class="card-body">
-          <span class="card-tag">2022 · Educación Ambiental (PROCEDA)</span>
-          <h3>Emoticón project</h3>
-          <p>Este proyecto es una alianza con los colegios del Barrio San Felipe. Con ello, la Casa Memoria creó un programa formativo de educación ambiental (PROCEDA) con la Alcaldía Local de Barrios Unidos y la Universidad Nacional que permite capacitar a los niños en la economía circular e importancia de las 3 Rs.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Festival navideño memoria.png" alt="Festival Navideño San Felipe 2022" /></div>
-        <div class="card-body">
-          <span class="card-tag">2022 · Festival Multicultural</span>
-          <h3>Festival Navideño – San Felipe</h3>
-          <p>Se realizó un festival multicultural el año 2022 para las fiestas de Navidad, invitando a toda la familia del sector Alcázares a disfrutar de teatro, cine, talleres, presentaciones, entre otras.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="viejoteca.png" alt="Viejoteca adulto mayor Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2022 · Adulto Mayor y Recreación</span>
-          <h3>Viejoteca</h3>
-          <p>Viejoteca es un proyecto social y cultural enfocado al adulto mayor de la localidad, en el cual se realizan talleres de teatro, danza, aeróbicos y otras actividades recreativas.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Circuito%20memoria.png" alt="Círculos de memoria Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2022 · Participación y Memoria</span>
-          <h3>Círculos de memoria</h3>
-          <p>Casa Memoria genera encuentros de participación con la comunidad víctima de la localidad. Dentro del círculo se analizan textos, se lee poesía, se generan procesos de investigación y surgen proyectos enfocados a la comunidad víctima local.</p>
-        </div>
-      </article>
-    </div>
-
-    <!-- 2023 -->
-    <h3 class="era-heading" id="proyectos-2023">Proyectos 2023</h3>
-    <div class="cards-grid">
-      <article class="card">
-        <div class="card-img-wrap"><img src="Festival de las artes.png" alt="Festival de las Artes-San Felipe 2023" /></div>
-        <div class="card-body">
-          <span class="card-tag">2023 · Festival Cultural</span>
-          <h3>Festival de las Artes-San Felipe</h3>
-          <p>Se realizó un festival de las artes dentro de las instalaciones de la casa cultural, en donde se presentó: teatro, música, danza, exposiciones de arte, cortometrajes, talleres y foros.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Taller entre cine.png" alt="Taller Entre cine Casa Cultural Memoria 2023" /></div>
-        <div class="card-body">
-          <span class="card-tag">2023 · Formación Audiovisual</span>
-          <h3>Taller “Entre cine”</h3>
-          <p>Entre cine surgió del proceso formativo de cine, priorizando las iniciativas con la comunidad y estudiantes. Para ello, se realizó un proceso de formación sostenible en módulos. Se formó a más de 70 jóvenes.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Taller formando unidos.png" alt="Talleres Formando Unidos Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2023 · Formación Artística y Set</span>
-          <h3>Talleres Formando Unidos</h3>
-          <p>Dentro de este proceso se dieron herramientas básicas para el actor en set de grabación, sus matices dependiendo del encuadre y los planos. Así mismo, en diferentes áreas artísticas.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Taller produccion visual.png" alt="Taller de producción audiovisual Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2023 · Producción Audiovisual</span>
-          <h3>Taller de producción audiovisual</h3>
-          <p>El trabajo de campo dentro de la industria audiovisual es importante al momento de realizar un rodaje. Para ello, se realizan talleres inmersivos de producción de cortometrajes en donde se aprende y practica.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Taller de actoral.png" alt="Taller actoral Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2023 · Artes Escénicas</span>
-          <h3>Taller actoral</h3>
-          <p>Dentro de este taller, se capacita al actor para estar alerta en escena, superar el miedo y afrontar el texto.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="expo la tierra.png" alt="Expo La tierra Diego Zúñiga" /></div>
-        <div class="card-body">
-          <span class="card-tag">2023 · Exposición de Arte</span>
-          <h3>Expo – La tierra</h3>
-          <p>La exposición de arte está inspirada en la tierra como centro de vida y de material primario, en el que se refuerza la vida, con sus formas, colores, texturas, olores y patrones de formación. Artista: Diego Zúñiga.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="cuidando e imagina.png" alt="Cuidando e imagina Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2023 · Artes Plásticas y Educación Ambiental</span>
-          <h3>Cuidando e imagina</h3>
-          <p>Los cursos de pintura para niños es una iniciativa con los colegios del Barrio San Felipe y Juan XXIII, en donde los profesionales en artes plásticas de Casa Memoria van a los colegios y forman a más de 100 niños, implementando por medio del arte la educación ambiental, el cuidado del hábitat, el respeto a los animales y las plantas.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Taller de montaje.png" alt="Taller de montaje Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2023 · Artes Escénicas</span>
-          <h3>Taller de montaje</h3>
-          <p>Este proceso formativo impactó la vida de más de 50 jóvenes de la localidad de Barrios Unidos, mediante un proceso integral y pedagógico de teatro para principiantes.</p>
-        </div>
-      </article>
     </div>
 
     <!-- 2024 -->
+    <div class="year-block" data-year="2024">
     <h3 class="era-heading" id="proyectos-2024">Proyectos 2024</h3>
     <div class="cards-grid">
       <article class="card">
@@ -1474,8 +1367,311 @@
         </div>
       </article>
     </div>
+    </div>
 
-    <!-- Detrás de cámaras: Cortometraje Renacer -->
+    <!-- 2023 -->
+    <div class="year-block" data-year="2023">
+    <h3 class="era-heading" id="proyectos-2023">Proyectos 2023</h3>
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-img-wrap"><img src="Festival de las artes.png" alt="Festival de las Artes-San Felipe 2023" /></div>
+        <div class="card-body">
+          <span class="card-tag">2023 · Festival Cultural</span>
+          <h3>Festival de las Artes-San Felipe</h3>
+          <p>Se realizó un festival de las artes dentro de las instalaciones de la casa cultural, en donde se presentó: teatro, música, danza, exposiciones de arte, cortometrajes, talleres y foros.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Taller entre cine.png" alt="Taller Entre cine Casa Cultural Memoria 2023" /></div>
+        <div class="card-body">
+          <span class="card-tag">2023 · Formación Audiovisual</span>
+          <h3>Taller “Entre cine”</h3>
+          <p>Entre cine surgió del proceso formativo de cine, priorizando las iniciativas con la comunidad y estudiantes. Para ello, se realizó un proceso de formación sostenible en módulos. Se formó a más de 70 jóvenes.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Taller formando unidos.png" alt="Talleres Formando Unidos Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2023 · Formación Artística y Set</span>
+          <h3>Talleres Formando Unidos</h3>
+          <p>Dentro de este proceso se dieron herramientas básicas para el actor en set de grabación, sus matices dependiendo del encuadre y los planos. Así mismo, en diferentes áreas artísticas.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Taller produccion visual.png" alt="Taller de producción audiovisual Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2023 · Producción Audiovisual</span>
+          <h3>Taller de producción audiovisual</h3>
+          <p>El trabajo de campo dentro de la industria audiovisual es importante al momento de realizar un rodaje. Para ello, se realizan talleres inmersivos de producción de cortometrajes en donde se aprende y practica.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Taller de actoral.png" alt="Taller actoral Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2023 · Artes Escénicas</span>
+          <h3>Taller actoral</h3>
+          <p>Dentro de este taller, se capacita al actor para estar alerta en escena, superar el miedo y afrontar el texto.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="expo la tierra.png" alt="Expo La tierra Diego Zúñiga" /></div>
+        <div class="card-body">
+          <span class="card-tag">2023 · Exposición de Arte</span>
+          <h3>Expo – La tierra</h3>
+          <p>La exposición de arte está inspirada en la tierra como centro de vida y de material primario, en el que se refuerza la vida, con sus formas, colores, texturas, olores y patrones de formación. Artista: Diego Zúñiga.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="cuidando e imagina.png" alt="Cuidando e imagina Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2023 · Artes Plásticas y Educación Ambiental</span>
+          <h3>Cuidando e imagina</h3>
+          <p>Los cursos de pintura para niños es una iniciativa con los colegios del Barrio San Felipe y Juan XXIII, en donde los profesionales en artes plásticas de Casa Memoria van a los colegios y forman a más de 100 niños, implementando por medio del arte la educación ambiental, el cuidado del hábitat, el respeto a los animales y las plantas.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Taller de montaje.png" alt="Taller de montaje Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2023 · Artes Escénicas</span>
+          <h3>Taller de montaje</h3>
+          <p>Este proceso formativo impactó la vida de más de 50 jóvenes de la localidad de Barrios Unidos, mediante un proceso integral y pedagógico de teatro para principiantes.</p>
+        </div>
+      </article>
+    </div>
+    </div>
+
+    <!-- 2022 -->
+    <div class="year-block" data-year="2022">
+    <h3 class="era-heading" id="proyectos-2022">Proyectos 2022</h3>
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-img-wrap"><img src="grupo-teatro-memoria.png" alt="Grupo de Teatro Memoria 2022" /></div>
+        <div class="card-body">
+          <span class="card-tag">2022 · Artes Escénicas</span>
+          <h3>Grupo de Teatro “Memoria”</h3>
+          <p>Desde el año 2022 se consolidó el salón multifuncional de la Casa Memoria. Con ello surgió el Grupo de Teatro “Memoria”, presentando más de 10 obras de teatro durante el 2022.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="taller-escritura-creativa.png" alt="Taller de Escritura Creativa Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2022 · Formación Literaria</span>
+          <h3>Taller de escritura creativa</h3>
+          <p>La gestión emocional para la escritura creativa es el uso de la palabra para conectar con los sentimientos que produce un texto.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="El mundo de los emoticones.png" alt="Emoticón project PROCEDA San Felipe" /></div>
+        <div class="card-body">
+          <span class="card-tag">2022 · Educación Ambiental (PROCEDA)</span>
+          <h3>Emoticón project</h3>
+          <p>Este proyecto es una alianza con los colegios del Barrio San Felipe. Con ello, la Casa Memoria creó un programa formativo de educación ambiental (PROCEDA) con la Alcaldía Local de Barrios Unidos y la Universidad Nacional que permite capacitar a los niños en la economía circular e importancia de las 3 Rs.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Festival navideño memoria.png" alt="Festival Navideño San Felipe 2022" /></div>
+        <div class="card-body">
+          <span class="card-tag">2022 · Festival Multicultural</span>
+          <h3>Festival Navideño – San Felipe</h3>
+          <p>Se realizó un festival multicultural el año 2022 para las fiestas de Navidad, invitando a toda la familia del sector Alcázares a disfrutar de teatro, cine, talleres, presentaciones, entre otras.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="viejoteca.png" alt="Viejoteca adulto mayor Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2022 · Adulto Mayor y Recreación</span>
+          <h3>Viejoteca</h3>
+          <p>Viejoteca es un proyecto social y cultural enfocado al adulto mayor de la localidad, en el cual se realizan talleres de teatro, danza, aeróbicos y otras actividades recreativas.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Circuito%20memoria.png" alt="Círculos de memoria Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2022 · Participación y Memoria</span>
+          <h3>Círculos de memoria</h3>
+          <p>Casa Memoria genera encuentros de participación con la comunidad víctima de la localidad. Dentro del círculo se analizan textos, se lee poesía, se generan procesos de investigación y surgen proyectos enfocados a la comunidad víctima local.</p>
+        </div>
+      </article>
+    </div>
+    </div>
+
+    <!-- 2021 - 2022 -->
+    <div class="year-block" data-year="2021-2022">
+    <h3 class="era-heading" id="proyectos-2021-2022">Proyectos 2021 – 2022</h3>
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-img-wrap"><img src="libro.png" alt="Portada libro Escribiendo Nuestras Huellas 20" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021–2022 · Libro</span>
+          <h3>Libro: “Escribiendo Nuestras Huellas”</h3>
+          <p>El libro "Escribiendo Nuestras Huellas" surgió como una manifestación tangible de los resultados del taller homónimo organizado por la Casa Cultural Memoria. Este libro representa la recopilación de las historias, experiencias y creaciones literarias de los participantes en el taller, que se centró en la escritura como una forma de expresión y sanación.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="san felipe el artista.png" alt="Obra de teatro San Felipe – El artista 2021-2022" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021–2022 · Obra de Teatro</span>
+          <h3>Obra de Teatro: “San Felipe – El artista”</h3>
+          <p>“San Felipe – El artista” es una obra de teatro que describe la visita del curador y anfitrión del dios del Arte que supervisará la reinvención de los artistas terrenales en tiempos de pandemia. Esta pieza teatral se desarrolla en 5 actos, en donde relata la vida de los artistas llevándonos desde la comedia al drama y de allí a una catarsis emocional de la descripción del arte en su máxima expresión.</p>
+          <p>Esta obra articula en un montaje escénico las obras o productos culturales de los artistas aliados de la localidad de Barrios Unidos.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="la comadre.png" alt="Obra de teatro La Comadre" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021–2022 · Obra de Teatro</span>
+          <h3>Obra de Teatro: “La Comadre”</h3>
+          <p>El Teatro Memoria presentó la tragicomedia “La Comadre”, que narra la historia de una familia y sus problemas dentro de una casa tradicional.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="escuela-de-musica.png" alt="Escuela de Música Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021–2022 · Proceso Formativo</span>
+          <h3>Escuela de Música</h3>
+          <p>La Casa Cultural Memoria abarca diferentes procesos formativos en las áreas de cultura, impactando a los niños y jóvenes de la localidad y permitiendo un espacio de aprendizaje, creación y participación.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Escuela de Danza.png" alt="Escuela de Danza Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021–2022 · Proceso Formativo</span>
+          <h3>Escuela de Danza</h3>
+          <p>La Casa Cultural Memoria abarca diferentes procesos formativos en las áreas de cultura, impactando a los niños y jóvenes de la localidad y permitiendo un espacio de aprendizaje, creación y participación.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Taller de cine.png" alt="Taller de Cine Casa Cultural Memoria" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021–2022 · Audiovisual</span>
+          <h3>Taller de Cine</h3>
+          <p>El Taller de Cine es un espacio de formación y creación, desde la teoría hasta la práctica. Los estudiantes adquieren herramientas del lenguaje audiovisual y las aplican a sus trabajos culturales.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Entre Cine.png" alt="Taller de Actuación Entre Cine" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021–2022 · “Entre Cine”</span>
+          <h3>Taller de Actuación</h3>
+          <p>El Taller de Actuación permite conocer el arte de la interpretación desde sus técnicas, sus maestros, sus formas y matices. Dentro de este proceso formativo integral y continuo se han tenido grandes invitados de la televisión y el teatro.</p>
+        </div>
+      </article>
+    </div>
+    </div>
+
+    <!-- 2021 -->
+    <div class="year-block" data-year="2021">
+    <h3 class="era-heading" id="proyectos-2021">Proyectos 2021</h3>
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-img-wrap"><img src="noche en la ventana.png" alt="Expo Noche en la Ventana 2021" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021 · Exposición</span>
+          <h3>Expo: Noche en la Ventana</h3>
+          <p>Proyecto de co-creación comunitaria con las madres víctimas de la localidad, acompañada de la artista Angie Jacome. Dentro de este proceso se reflejó las noches en la ventana de las madres que esperan a sus hijos, esposos, hermanos, amigos.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="titulos-humanizados.png" alt="Títeres Humanizados 2021" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021 · Teatro Memoria</span>
+          <h3>Títeres Humanizados</h3>
+          <p>Espectáculo de títeres y teatro dirigido por el Teatro Memoria, surge de un proceso formativo integral con jóvenes de la localidad que les permite crear desde la imaginación e improvisación para la construcción colectiva.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="taller de dibujo.png" alt="Taller de Dibujo 2021" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021 · Artes Plásticas</span>
+          <h3>Taller de Dibujo</h3>
+          <p>El Taller de Dibujo es un proceso formativo continuo enfocado a jóvenes de la localidad en donde permite el intercambio de conocimiento y las técnicas, jugando con lo no convencional y la creación colectiva partiendo de una palabra, imagen o cosa.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="expresion-del-cuerpo.png" alt="Expresión del Cuerpo 2021" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021 · Exposición</span>
+          <h3>Expresión del Cuerpo</h3>
+          <p>Taller de teatro y expresión corporal que articula la danza, el cuerpo y la voz como unisono en tiempos de pandemia, en donde es necesario mirarnos a los ojos e imaginar las boca.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="taller-del-perdon.png" alt="Taller del Perdón 2021" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021 · Memoria y Reconciliación</span>
+          <h3>Taller del Perdón</h3>
+          <p>Este taller está enfocado en atender a mujeres de la localidad de Barrios Unidos pertenecientes a un hecho de violencia, en acompañamiento con la Unidad de Víctimas. Se realizó en Casa Cultural Memoria con el apoyo de la Unidad de Víctimas.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="noches de memoria.png" alt="Noches de Memoria 2021" /></div>
+        <div class="card-body">
+          <span class="card-tag">2021 · Encuentros Virtuales</span>
+          <h3>Noches de Memoria</h3>
+          <p>Noches de Memoria es una iniciativa que permite generar encuentros cada 15 días mediante Google Meet, en el cual se comparten textos, historias y procesos comunitarios enfocados a víctimas; posteriormente se edita la grabación y se envía por WhatsApp.</p>
+        </div>
+      </article>
+    </div>
+    </div>
+
+    <!-- 2020 -->
+    <div class="year-block" data-year="2020">
+    <h3 class="era-heading" id="proyectos-2020">Proyectos 2020</h3>
+    <div class="cards-grid">
+      <article class="card">
+        <div class="card-img-wrap"><img src="rostros perdidos.png" alt="Expo Rostros Perdidos 2020" /></div>
+        <div class="card-body">
+          <span class="card-tag">2020 · Exposición</span>
+          <h3>Expo: Rostros Perdidos</h3>
+          <p>Arte comunitario con víctimas de Barrios Unidos plasmando en trozos de tela y papel los rostros perdidos de la guerra colombiana.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="Escribiendo nuestras huellas.png" alt="Taller Escribiendo Nuestras Huellas 2020" /></div>
+        <div class="card-body">
+          <span class="card-tag">2020 · Escritura Creativa</span>
+          <h3>Taller: Escribiendo Nuestras Huellas</h3>
+          <p>Escritura creativa para reconstruir la memoria histórica; proyecto de Presupuestos Participativos con la Alcaldía Local de Barrios Unidos y la Unidad de Víctimas.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-img-wrap"><img src="sangre de mi sangre.png" alt="Expo Sangre de mi Sangre 2020" /></div>
+        <div class="card-body">
+          <span class="card-tag">2020 · Exposición Temporal</span>
+          <h3>Expo: “Sangre de mi Sangre”</h3>
+          <p>Exposición temporal de la artista Virginia Di Lauro sobre el impacto de la violencia en los campos colombianos, con apoyo de cooperación internacional latinoamericana.</p>
+        </div>
+      </article>
+    </div>
+    </div>
+  </section>
+
+  <section data-view="detras-camaras-renacer" class="view-section">
     <div id="detras-camaras-renacer" class="bts-section">
       <div class="bts-header">
         <span class="bts-tag">2024 · Canal 13 y MinTIC · Historias del Cambio</span>
@@ -1518,135 +1714,10 @@
         </button>
       </div>
     </div>
-
-    <!-- 2025 -->
-    <h3 class="era-heading" id="proyectos-2025">Proyectos 2025</h3>
-    <div class="cards-grid">
-      <article class="card">
-        <div class="card-img-wrap"><img src="salon-baile-emo.png" alt="Ball Room - Emo Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2025 · Diversidad, Danza y Expresión</span>
-          <h3>Ball Room - Emo</h3>
-          <p>La comunidad LGBTIQ+ resignificó su identidad y libertad en un Ballroom de temática emo, donde pasarelas, bailes, poemas y arengas se convirtieron en actos de expresión y resistencia. Entre estética oscura y emoción desbordante, cada presentación desafió estereotipos y celebró la diversidad. Más que un evento, fue un manifiesto de orgullo, donde el arte se alzó como herramienta de transformación y reivindicación. Se impacto 250 personas.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Ruta 44.png" alt="Festival Ruta 44 - Volver a la tierra Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2025 · Festival y Teatro de Memoria</span>
-          <h3>Festival Ruta 44 - Volver a la tierra</h3>
-          <p>El Festival Rutta 44 se consolidó como un espacio de encuentro comunitario y colectivo, donde el arte se convirtió en una herramienta de memoria y transformación. En esta edición, Casa Cultural Memoria fue aliada clave con la presentación de la obra Volver a la Tierra: Memorias del Desplazamiento y Restitución de Tierras. A través del teatro, se narraron historias de desarraigo y resistencia, visibilizando las luchas por la recuperación del territorio y la identidad. La puesta en escena conmovió al público, fortaleciendo el compromiso con la memoria, el cuidado de la tierra y la justicia social.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="dos.png" alt="Obra: Dos Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2025 · Performance Experimental y Teatro</span>
-          <h3>Obra: Dos</h3>
-          <p>Un performance experimental que te hará cuestionar la existencia, el ser y el amor. En este monólogo que rompe la cuarta pared, el protagonista invita al espectador a una introspección única, fusionando ciencia, comedia negra y drama con dosis de suspenso, una experiencia escénica con un acercamiento al cannabis.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="circuito%20memoria%203.0.png" alt="Circuito Memoria 3.0 Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2025 · Programación y Circulación</span>
-          <h3>Circuito Memoria 3.0</h3>
-          <p>Circuito Memoria 3.0 es un modelo cultural innovador y sostenible que impulsa la programación artística, formativa y de circulación en la Casa Cultural Memoria, un espacio dedicado a la reconstrucción de la memoria de las víctimas y la formación en cultura y paz dentro del Distrito Cultural San Felipe. Realizado con el apoyo de Bogotá 24/7, Secretaría de Cultura y Distritos Creativos.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="treintona%20soltera.png" alt="Noches de Akira Drag Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2025 · Diversidad y Drag</span>
-          <h3>Noches de Akira Drag</h3>
-          <p>Las Noches de Akira Drag son eventos culturales de la comunidad drag en Bogotá que se realizan dos veces al mes en Casa Memoria, donde artistas presentan shows que promueven la diversidad, el talento local y el encuentro comunitario.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="gatitas%20en%20el%20cielo.png" alt="Gatitas en el cielo Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2025 · Creación Escénica y Cultural</span>
-          <h3>Gatitas en el cielo</h3>
-          <p>Propuesta escénica y cultural de la Fundación Casa Cultural Memoria que impulsa la expresión artística, la puesta en escena y el encuentro comunitario en Bogotá.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="consejeros%20clacp.png" alt="Consejeros CLACP - Fundación Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2025 · Participación Cultural · CLACP</span>
-          <h3>Consejeros CLACP</h3>
-          <p>Participación y articulación en el Consejo Local de Arte, Cultura y Patrimonio (CLACP), fortaleciendo la incidencia comunitaria, las redes culturales y la defensa de los derechos culturales en el territorio.</p>
-        </div>
-      </article>
-    </div>
-
-    <!-- 2026 -->
-    <h3 class="era-heading" id="proyectos-2026">Proyectos 2026</h3>
-    <div class="cards-grid">
-      <article class="card">
-        <div class="card-img-wrap"><img src="sin%20filtro.png" alt="Obra Voces sin filtro Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2026 · Obra de Teatro</span>
-          <h3>OBRA: VOCES SIN FILTRO</h3>
-          <p>Obra de teatro que re-significa las luchas laborales de las mujeres trans de Colombia y visibiliza sus historias.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="al%20barrio.png" alt="Taller de Cine al Barrio Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2026 · Cine y Actuación</span>
-          <h3>TALLER DE CINE AL BARRIO</h3>
-          <p>Fortaleció la expresión juvenil, la memoria social y la cultura de paz en contextos escolares y comunitarios, a través del proceso formativo “Cine al Barrio”, enfocado en cine y actuación, impactando a 60 participantes de la localidad de Barrios Unidos, durante cuatro meses, con el propósito de generar productos audiovisuales.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="imaginarios%20divergentes.png" alt="Taller Imaginarios Divergentes IDARTES Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2026 · Formación Artística · Apoyada por IDARTES</span>
-          <h3>TALLER: IMAGINARIOS DIVERGENTES</h3>
-          <p>El proyecto "Imaginarios Divergentes" orientado a la formación artística, la expresión identitaria y la participación cultural de personas LGBTIQ+ en la localidad de Barrios Unidos, a través de un taller de 30 horas en actuación y arte drag, que capacitó a 20 participantes, promoviendo la diversidad, el pensamiento crítico y la apropiación del territorio mediante prácticas culturales inclusivas. Apoyada por el IDARTES.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="circuito%20memoria%204.0.png" alt="Circuito Memoria 4.0 Casa Cultural Memoria" /></div>
-        <div class="card-body">
-          <span class="card-tag">2026 · Programación y Circulación</span>
-          <h3>CIRCUITO MEMORIA 4.0</h3>
-          <p>Circuito Memoria 4.0 es un modelo cultural innovador y sostenible que impulsa la programación artística, formativa y de circulación en la Casa Cultural Memoria, un espacio dedicado a la reconstrucción de la memoria de las víctimas y la formación en cultura y paz dentro del Distrito Cultural San Felipe. Realizado con el apoyo de Bogotá 24/7, Secretaría de Cultura y Distritos Creativos.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="Los%20Amores%20Raros.png" alt="Circuito Memoria: Lxs Amores Raros" /></div>
-        <div class="card-body">
-          <span class="card-tag">2026 · CIRCUITO MEMORIA</span>
-          <h3>Circuito Memoria: Lxs Amores Raros</h3>
-          <p>Evento realizado el sábado 19 de septiembre de 2026 de 3:00 p. m. a 9:00 p. m. en Queerma (Cra. 24 #83-15, Bogotá). La pieza cuenta con una ilustración central de dos personas abrazándose junto a una mariposa y anuncia una jornada artística con club de dibujo, exposición guiada, <em>stand-up comedy</em>, <em>drag show</em> y <em>DJ set</em>.</p>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-img-wrap"><img src="se-cancela-la-novena.png" alt="Se Cancela la Novena - Show de comedia con Luvona y Akira" /></div>
-        <div class="card-body">
-          <span class="card-tag">2026 · Show de Comedia · 12 de diciembre</span>
-          <h3>SE CANCELA LA NOVENA</h3>
-          <p>Show especial de comedia decembrina presentado por <strong>Luvona</strong> y <strong>Akira</strong> en la Sede Cultural San Felipe de Casa Cultural Memoria (Calle 72A # 20A-65, Bogotá). Sábado 12 de diciembre de 2026 a las 7:30 p. m. · Cover: $30.000.</p>
-        </div>
-      </article>
-    </div>
   </section>
 
   <!-- Sección Muestras y Exposiciones -->
-  <section id="muestras-exposiciones">
+  <section id="muestras-exposiciones" data-view="muestras-exposiciones">
     <div class="section-title">
       <h2>Muestras y Exposiciones</h2>
       <p>Exposiciones, encuentros y propuestas vinculadas a la Fundación Casa Cultural Memoria.</p>
@@ -1753,7 +1824,7 @@
     </div>
   </section>
 
-  <section id="contacto">
+  <section id="contacto" data-view="contacto">
     <div class="contact-wrapper">
       <div class="contact-info">
         <h3>Visítanos o Escríbenos</h3>
@@ -1784,6 +1855,14 @@
     <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11.8 11.8 0 0 0 12 0C5.4 0 .1 5.3.1 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7c1.7.9 3.6 1.4 5.6 1.4 6.6 0 11.9-5.3 11.9-11.9 0-3.2-1.2-6.2-3.4-8.4zM12 21.5c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.8 1 1-3.7-.2-.4a9.6 9.6 0 0 1-1.5-5.1c0-5.3 4.3-9.6 9.6-9.6 2.6 0 5 1 6.8 2.8a9.6 9.6 0 0 1 2.8 6.8c0 5.3-4.3 9.6-9.6 9.6zm5.3-7.2c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.6-1.6-1.9-.2-.3 0-.4.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
     <span>+57 321 3474836</span>
   </a>
+
+  <div class="vis" id="vis" role="dialog" aria-modal="true" aria-label="Detalle del proyecto">
+    <div class="vis-box">
+      <button type="button" class="vis-x" id="visX" aria-label="Cerrar">×</button>
+      <img id="visImg" src="" alt="" />
+      <div class="vis-txt"><span class="vis-tag" id="visTag"></span><h3 id="visTit"></h3><p id="visTxt"></p></div>
+    </div>
+  </div>
 
   <footer>
     <p>
@@ -1912,6 +1991,61 @@
         });
       }
 
+
+      // Páginas internas: cada opción del menú muestra solo su contenido
+      const views = Array.from(document.querySelectorAll("[data-view]"));
+      const yearBlocks = Array.from(document.querySelectorAll(".year-block"));
+      const yearTabs = Array.from(document.querySelectorAll(".year-tab"));
+      const titulos = { "inicio": "Fundación Casa Cultural Memoria | Portafolio 2020–2026 en Bogotá", "mision-vision": "Misión y Visión | Casa Cultural Memoria", "trayectoria": "Trayectoria | Casa Cultural Memoria", "proyectos": "Proyectos 2020–2026 | Casa Cultural Memoria", "detras-camaras-renacer": "Detrás de cámaras · Renacer | Casa Cultural Memoria", "muestras-exposiciones": "Muestras y Exposiciones | Casa Cultural Memoria", "contacto": "Contacto | Casa Cultural Memoria" };
+      const setYear = (y) => {
+        yearTabs.forEach((t) => t.classList.toggle("active", t.dataset.year === y));
+        const h = y && document.getElementById("proyectos-" + y);
+        if (h) setTimeout(() => h.scrollIntoView({ behavior: "smooth", block: "start" }), 30);
+      };
+      const route = () => {
+        const id = decodeURIComponent(location.hash.slice(1));
+        let view = "inicio", year = null;
+        const m = id === "proyectos-2020-2022" ? null : id.match(/^proyectos-(\d{4}(?:-\d{4})?)$/);
+        if (m) { view = "proyectos"; year = m[1]; }
+        else if (id === "proyectos-2020-2022") view = "proyectos";
+        else if (views.some((v) => v.dataset.view === id)) view = id;
+        else if (id === "inicio-resumen") view = "inicio";
+        views.forEach((v) => v.classList.toggle("active", v.dataset.view === view));
+        if (view === "proyectos") setYear(year);
+        document.title = titulos[view] || document.title;
+        document.querySelectorAll(".main-nav a").forEach((a) => {
+          const h = a.getAttribute("href") || "";
+          const on = (view === "proyectos" && h === (year ? "#proyectos-" + year : "#proyectos-2020-2022")) || h === "#" + view || (view === "inicio" && h === "#inicio") || (view === "proyectos" && h === "#proyectos-2020-2022" && a.id === "subToggle");
+          if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+        });
+        if (!year) window.scrollTo({ top: 0, behavior: "instant" });
+      };
+      yearTabs.forEach((t) => t.addEventListener("click", () => { history.replaceState(null, "", "#proyectos-" + t.dataset.year); route(); }));
+      window.addEventListener("hashchange", route);
+      route();
+
+      // Lista de proyectos: "Leer más" abre foto y detalle
+      const vis = document.getElementById("vis");
+      const closeVis = () => vis.classList.remove("open");
+      const openVis = (card) => {
+        const img = card.querySelector("img");
+        const visImg = document.getElementById("visImg");
+        if (img) { visImg.src = img.getAttribute("src"); visImg.alt = img.alt; visImg.style.display = ""; } else visImg.style.display = "none";
+        document.getElementById("visTag").textContent = (card.querySelector(".card-tag") || {}).textContent || "";
+        document.getElementById("visTit").textContent = card.querySelector("h3").textContent;
+        document.getElementById("visTxt").textContent = card.querySelector("p").textContent;
+        vis.classList.add("open");
+      };
+      document.querySelectorAll('[data-view="proyectos"] .card').forEach((card) => {
+        const bt = document.createElement("button");
+        bt.type = "button"; bt.className = "leer-mas"; bt.textContent = "Leer más";
+        card.querySelector(".card-body").appendChild(bt);
+        card.addEventListener("click", () => openVis(card));
+      });
+      document.getElementById("visX").addEventListener("click", closeVis);
+      vis.addEventListener("click", (e) => { if (e.target === vis) closeVis(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVis(); });
+
       // Menú desplegable
       const mToggle = document.getElementById("menuToggle");
       const mNav = document.getElementById("mainNav");
@@ -1941,4 +2075,3 @@
 
 </body>
 </html>
-   
