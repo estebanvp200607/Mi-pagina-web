@@ -260,7 +260,7 @@
     [data-view="proyectos"] .card-body { display: contents; padding: 0; }
     [data-view="proyectos"] .card-tag { grid-column: 1; grid-row: 1 / span 3; align-self: start; background: none; padding: 0; margin: 0.25rem 0 0; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris); }
     [data-view="proyectos"] .card-body h3 { grid-column: 2; margin: 0; font-size: 1.35rem; text-transform: none; }
-    [data-view="proyectos"] .card-body p { grid-column: 2; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: var(--gris); }
+    [data-view="proyectos"] .card-body p { grid-column: 2; margin: 0; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; color: var(--gris); }
     .leer-mas { grid-column: 2; font-weight: 700; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-family: inherit; color: var(--negro); width: max-content; }
     @media (max-width: 700px) {
       [data-view="proyectos"] .card { grid-template-columns: 1fr; }
@@ -268,13 +268,18 @@
     }
     .vis { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 2000; }
     .vis.open { display: flex; }
-    .vis-box { background: var(--blanco); max-width: 980px; width: 100%; max-height: 92vh; overflow-y: auto; display: grid; grid-template-columns: 1.1fr 1fr; position: relative; }
-    .vis-box img { width: 100%; height: 100%; max-height: 92vh; object-fit: contain; background: #111; display: block; }
+    .vis-box { background: var(--blanco); max-width: 1180px; width: 100%; max-height: 92vh; overflow-y: auto; display: grid; grid-template-columns: 1.6fr 1fr; position: relative; }
+    .vis-box img { width: auto; height: auto; max-width: 100%; max-height: 92vh; margin: 0 auto; object-fit: contain; display: block; align-self: center; }
+    .vis-box { background: #fff; }
+    .vis-img { background: #111; display: flex; align-items: center; justify-content: center; min-height: 300px; }
     .vis-txt { padding: 2rem; }
     .vis-txt .vis-tag { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gris); }
     .vis-txt h3 { font-size: 1.7rem; margin: 0.4rem 0 0.8rem; text-transform: none; }
     .vis-x { position: absolute; top: 0.5rem; right: 0.6rem; width: 40px; height: 40px; border: 1px solid var(--negro); background: var(--blanco); font-size: 1.4rem; cursor: pointer; z-index: 2; }
-    @media (max-width: 760px) { .vis-box { grid-template-columns: 1fr; } .vis-box img { max-height: 45vh; } }
+    @media (max-width: 760px) { .vis-box { grid-template-columns: 1fr; } .vis-box img { max-height: 50vh; } }
+
+
+    .mas-btn { display: block; margin-top: 0.5rem; background: none; border: 0; padding: 0; font: inherit; font-weight: 700; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; color: var(--negro); }
 
     .nav-social {
       display: flex;
@@ -498,9 +503,12 @@
       border: 1px solid var(--borde);
     }
 
+    .mv-slide-img-wrap { display: flex; align-items: center; justify-content: center; }
     .mv-slide img {
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
       display: block;
     }
@@ -659,9 +667,13 @@
       border: 1px solid var(--borde);
     }
 
+    .card-img-wrap { display: flex; align-items: center; justify-content: center; }
+    img { image-rendering: auto; -ms-interpolation-mode: bicubic; }
     .card img {
-      width: 100%;
-      height: 100%;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
       object-fit: contain;
       display: block;
     }
@@ -769,7 +781,8 @@
     .bts-caption span { display: block; font-weight: 400; color: #444; margin-top: 0.15rem; }
 
     .bts-stage img {
-      width: 100%;
+      width: auto;
+      max-width: 100%;
       max-height: 460px;
       object-fit: contain;
       display: block;
@@ -1005,7 +1018,7 @@
     <div class="hero-content">
       <span class="hero-kicker">Portafolio 2020 – 2026 · Chapinero · San Felipe · Barrios Unidos</span>
       <h1>Co-creación cultural, arte comunitario y memoria histórica</h1>
-      <p>Recorrido de procesos artísticos, teatrales, audiovisuales y formativos con mujeres, jóvenes, comunidad LGBTIQ+ y víctimas del conflicto armado en Bogotá.</p>
+      <p>Procesos artísticos con la comunidad en Bogotá.</p>
       <div class="hero-buttons">
         <a href="#proyectos-2020-2022" class="btn-solid">Ver proyectos</a>
         <a href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" class="btn-outline">Escríbenos por WhatsApp</a>
@@ -1038,7 +1051,7 @@
   <section id="mision-vision" data-view="mision-vision">
     <div class="section-title">
       <h2>Misión y Visión</h2>
-      <p>Identidad institucional y propósito cultural de la Fundación Casa Cultural Memoria en Bogotá.</p>
+      <p>Quiénes somos y hacia dónde vamos.</p>
     </div>
     <div class="mv-grid">
       <article class="mv-card">
@@ -1100,7 +1113,7 @@
   <section id="proyectos-2020-2022" data-view="proyectos">
     <div class="section-title">
       <h2>Proyectos 2020 – 2026</h2>
-      <p>Exposiciones, talleres, publicaciones, festivales y procesos comunitarios registrados de 2020 a 2026.</p>
+      <p>Toda nuestra programación, año por año.</p>
     </div>
     <div class="year-tabs" role="tablist" aria-label="Ir a un año"><button type="button" class="year-tab" data-year="2026">2026</button><button type="button" class="year-tab" data-year="2025">2025</button><button type="button" class="year-tab" data-year="2024">2024</button><button type="button" class="year-tab" data-year="2023">2023</button><button type="button" class="year-tab" data-year="2022">2022</button><button type="button" class="year-tab" data-year="2021-2022">2021 – 2022</button><button type="button" class="year-tab" data-year="2021">2021</button><button type="button" class="year-tab" data-year="2020">2020</button></div>
 
@@ -1720,7 +1733,7 @@
   <section id="muestras-exposiciones" data-view="muestras-exposiciones">
     <div class="section-title">
       <h2>Muestras y Exposiciones</h2>
-      <p>Exposiciones, encuentros y propuestas vinculadas a la Fundación Casa Cultural Memoria.</p>
+      <p>Exposiciones y encuentros culturales.</p>
     </div>
     <div class="cards-grid">
       <article class="card">
@@ -1859,7 +1872,7 @@
   <div class="vis" id="vis" role="dialog" aria-modal="true" aria-label="Detalle del proyecto">
     <div class="vis-box">
       <button type="button" class="vis-x" id="visX" aria-label="Cerrar">×</button>
-      <img id="visImg" src="" alt="" />
+      <div class="vis-img"><img id="visImg" src="" alt="" /></div>
       <div class="vis-txt"><span class="vis-tag" id="visTag"></span><h3 id="visTit"></h3><p id="visTxt"></p></div>
     </div>
   </div>
@@ -2024,16 +2037,48 @@
       window.addEventListener("hashchange", route);
       route();
 
+      // Textos breves: se ve solo lo importante y el resto queda en "Leer más"
+      const resumir = (txt) => {
+        const t = txt.replace(/\s+/g, " ").trim().replace(/^En co-?produc+ión con ([^.]*)\.\s*/i, "").replace(/\b([ap])\. m\./gi, "$1.m.");
+        const MAX = 85;
+        const flojas = /\s+(de|del|la|las|el|los|un|una|a|al|en|con|por|para|que|y|e|o|su|sus|se|enfocados?|orientado|desde|sobre|entre|como)$/i;
+        const limpia = (x) => { let y = x.replace(/[,;:–\s]+$/, ""); while (flojas.test(y)) y = y.replace(flojas, "").replace(/[,;:–\s]+$/, ""); return y; };
+        if (t.length <= MAX) return t.replace(/([ap])\.m\./gi, "$1. m.");
+        const f = t.match(/^(.+?[.!?])(\s|$)/);
+        if (f && f[1].length <= MAX + 10 && f[1].length > 35) return f[1].replace(/([ap])\.m\./gi, "$1. m.");
+        const cut = t.slice(0, MAX);
+        const k = Math.max(cut.lastIndexOf(", "), cut.lastIndexOf("; "), cut.lastIndexOf(" – "));
+        if (k > 40) return limpia(cut.slice(0, k)) + ".";
+        return limpia(cut.slice(0, cut.lastIndexOf(" "))) + "…";
+      };
+      document.querySelectorAll(".mv-card p, .about-card p, #muestras-exposiciones .card-body p, [data-view='proyectos'] .card-body p").forEach((p) => {
+        const full = p.textContent.replace(/\s+/g, " ").trim();
+        const corto = resumir(full);
+        p.dataset.full = full;
+        if (corto === full) return;
+        p.textContent = corto;
+        if (p.closest("[data-view='proyectos']")) return;
+        const bt = document.createElement("button");
+        bt.type = "button"; bt.className = "mas-btn"; bt.textContent = "Leer más";
+        let abierto = false;
+        bt.addEventListener("click", (e) => {
+          e.stopPropagation(); abierto = !abierto;
+          p.textContent = abierto ? full : corto;
+          bt.textContent = abierto ? "Leer menos" : "Leer más";
+        });
+        p.after(bt);
+      });
+
       // Lista de proyectos: "Leer más" abre foto y detalle
       const vis = document.getElementById("vis");
       const closeVis = () => vis.classList.remove("open");
       const openVis = (card) => {
         const img = card.querySelector("img");
         const visImg = document.getElementById("visImg");
-        if (img) { visImg.src = img.getAttribute("src"); visImg.alt = img.alt; visImg.style.display = ""; } else visImg.style.display = "none";
+        if (img) { visImg.src = img.getAttribute("src"); visImg.alt = img.alt; visImg.parentElement.style.display = ""; } else visImg.parentElement.style.display = "none";
         document.getElementById("visTag").textContent = (card.querySelector(".card-tag") || {}).textContent || "";
         document.getElementById("visTit").textContent = card.querySelector("h3").textContent;
-        document.getElementById("visTxt").textContent = card.querySelector("p").textContent;
+        document.getElementById("visTxt").textContent = card.querySelector("p").dataset.full || card.querySelector("p").textContent;
         vis.classList.add("open");
       };
       document.querySelectorAll('[data-view="proyectos"] .card').forEach((card) => {
