@@ -13,6 +13,10 @@
   <meta name="geo.placename" content="Bogotá, Chapinero, San Felipe, Barrios Unidos" />
   <link rel="canonical" href="https://estebanvp200607.github.io/Mi-pagina-web/" />
   <link rel="icon" href="logo.png" type="image/png" />
+  <meta name="theme-color" content="#111111" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" />
 
   <!-- Vista previa al compartir enlace en WhatsApp y redes sociales -->
   <meta property="og:type" content="website" />
@@ -101,12 +105,45 @@
 
   <style>
     :root {
-      --negro: #000000;
-      --gris-oscuro: #111111;
-      --texto: #000000;
-      --gris: #4a4a4a;
-      --borde: #e5e5e5;
-      --blanco: #ffffff;
+      /* ===== SISTEMA DE DISEÑO · Casa Cultural Memoria ===== */
+      /* Color (todos los pares texto/fondo cumplen contraste AA ≥ 4,5:1) */
+      --ink: #111111;          /* texto y botones principales · 18,9:1 sobre blanco */
+      --ink-soft: #4a4a4a;     /* texto secundario · 8,9:1 sobre blanco */
+      --paper: #ffffff;
+      --paper-warm: #f6f2ec;   /* fondo cálido de apoyo */
+      --line: #e3ddd3;
+      --accent: #a3391b;       /* terracota, acento único · 6,7:1 sobre blanco */
+      --accent-dark: #7f2a12;
+      --on-dark-accent: #f0b27a; /* acento sobre fondo negro · 10,2:1 */
+      /* Tipografía: escala modular ~1.25 */
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --fs-xs: 0.8rem;
+      --fs-sm: 0.92rem;
+      --fs-md: 1rem;
+      --fs-lg: clamp(1.15rem, 1.05rem + 0.4vw, 1.3rem);
+      --fs-xl: clamp(1.4rem, 1.2rem + 0.8vw, 1.8rem);
+      --fs-2xl: clamp(1.8rem, 1.4rem + 1.6vw, 2.5rem);
+      --fs-3xl: clamp(2.3rem, 1.6rem + 3vw, 3.7rem);
+      /* Espaciado (base 4 px) */
+      --sp-1: 0.25rem; --sp-2: 0.5rem; --sp-3: 0.75rem; --sp-4: 1rem;
+      --sp-5: 1.5rem; --sp-6: 2rem; --sp-7: 3rem; --sp-8: 4.5rem;
+      /* Radios */
+      --r-sm: 6px; --r-md: 12px; --r-lg: 20px; --r-pill: 999px;
+      /* Sombras suaves */
+      --sh-1: 0 1px 2px rgba(17,17,17,.06), 0 2px 8px rgba(17,17,17,.05);
+      --sh-2: 0 4px 12px rgba(17,17,17,.08), 0 12px 28px rgba(17,17,17,.07);
+      /* Movimiento y foco */
+      --ease: cubic-bezier(.2,.7,.2,1);
+      --t: 180ms;
+      --focus: 0 0 0 3px #fff, 0 0 0 6px var(--accent);
+      /* Alias de compatibilidad con el CSS anterior */
+      --negro: var(--ink);
+      --gris-oscuro: #000000;
+      --texto: var(--ink);
+      --gris: var(--ink-soft);
+      --borde: var(--line);
+      --blanco: var(--paper);
       --wa: #25d366;
       --wa-oscuro: #1ebe5d;
     }
@@ -962,9 +999,120 @@
       font-weight: 600;
       text-decoration: underline;
     }
+
+    /* ===================== CAPA DEL SISTEMA DE DISEÑO ===================== */
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--font-body); font-size: var(--fs-md); line-height: 1.6; background: var(--paper); color: var(--ink); }
+    h1, h2, h3, .hero h1, .section-title h2, .card-body h3, .mv-card h3, .about-card h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+    p { text-wrap: pretty; }
+    .hero h1 { font-size: var(--fs-3xl); line-height: 1.05; }
+    .section-title h2 { font-size: var(--fs-2xl); }
+    .card-body h3, .mv-card h3, .about-card h3 { font-size: var(--fs-xl); line-height: 1.2; }
+    .card-tag, .mv-label, .bts-tag, .vis-tag { color: var(--accent); }
+    .hero-kicker { color: var(--accent); letter-spacing: 0.06em; text-transform: uppercase; font-size: var(--fs-xs); }
+    .brand-text span { font-family: var(--font-body); }
+
+    /* Foco visible y saltar al contenido */
+    :focus { outline: none; }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+    .skip { position: absolute; left: var(--sp-3); top: -60px; background: var(--ink); color: #fff; padding: var(--sp-3) var(--sp-4); z-index: 3000; border-radius: var(--r-sm); font-weight: 700; text-decoration: none; transition: top var(--t) var(--ease); }
+    .skip:focus { top: var(--sp-3); }
+    main:focus { outline: none; }
+
+    /* Botones */
+    .btn-solid, .btn-outline, .year-tab, .menu-toggle, .contact-form button { border-radius: var(--r-pill); transition: background var(--t) var(--ease), color var(--t) var(--ease), transform var(--t) var(--ease), box-shadow var(--t) var(--ease), border-color var(--t) var(--ease); }
+    .btn-solid { background: var(--ink); color: #fff; box-shadow: var(--sh-1); }
+    .btn-solid:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--sh-2); }
+    .btn-solid:active, .btn-outline:active { transform: translateY(0); }
+    .btn-outline:hover { background: var(--paper-warm); border-color: var(--accent); color: var(--accent-dark); transform: translateY(-2px); }
+    .year-tab:hover, .year-tab.active { background: var(--ink); color: #fff; }
+    .year-tab:hover { background: var(--accent); border-color: var(--accent); }
+    .menu-toggle:hover { background: var(--ink); color: #fff; }
+    .main-nav { border-radius: var(--r-md); }
+    .nav-social a { border-radius: 50%; transition: background var(--t), color var(--t); }
+
+    /* Tarjetas: no todas iguales */
+    .mv-card, .about-card, .stat-box { border: 0; background: var(--paper-warm); border-radius: var(--r-md); }
+    .mv-card:first-child { background: var(--ink); color: #fff; }
+    .mv-card:first-child h3, .mv-card:first-child p { color: #fff; }
+    .mv-card:first-child .mv-label { color: var(--on-dark-accent); }
+    .mv-card:first-child .mas-btn { color: #fff; }
+    .mv-card:last-child { margin-top: var(--sp-5); }
+    .stat-box strong { font-family: var(--font-display); color: var(--accent); }
+    .stat-box:nth-child(2) { background: var(--ink); }
+    .stat-box:nth-child(2) strong { color: var(--on-dark-accent); }
+    .stat-box:nth-child(2) span { color: #e7e2da; }
+    .card-img-wrap { border-radius: var(--r-md); background: var(--paper-warm); border: 0; box-shadow: var(--sh-1); }
+    #muestras-exposiciones .cards-grid { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--sp-6) var(--sp-5); }
+    #muestras-exposiciones .card { transition: transform var(--t) var(--ease); }
+    #muestras-exposiciones .card:hover { transform: translateY(-4px); }
+    #muestras-exposiciones .card:hover .card-img-wrap { box-shadow: var(--sh-2); }
+    @media (min-width: 900px) {
+      #muestras-exposiciones .card:first-child { grid-column: span 2; }
+      #muestras-exposiciones .card:first-child .card-img-wrap { aspect-ratio: 16 / 9; }
+      #muestras-exposiciones .card:first-child h3 { font-size: var(--fs-2xl); }
+    }
+    .tile { border: 0; background: var(--paper-warm); border-radius: var(--r-md); transition: transform var(--t) var(--ease), box-shadow var(--t) var(--ease), background var(--t); }
+    .tile:hover { background: #fff; box-shadow: var(--sh-2); transform: translateY(-3px); }
+    .tile strong { font-family: var(--font-display); font-size: var(--fs-lg); }
+    .tile:nth-child(3) { background: var(--ink); color: #fff; }
+    .tile:nth-child(3) span { color: #e7e2da; }
+    .tile:nth-child(3):hover { background: var(--accent-dark); }
+    @media (min-width: 700px) { .tile:nth-child(3) { grid-column: span 2; } }
+
+    /* Lista de proyectos */
+    [data-view="proyectos"] .card { border-radius: 0; transition: background var(--t); }
+    [data-view="proyectos"] .card:hover, [data-view="proyectos"] .card:focus-visible { background: var(--paper-warm); }
+    [data-view="proyectos"] .card-tag { color: var(--accent); }
+    [data-view="proyectos"] .era-heading { border-bottom-color: var(--ink); }
+    .leer-mas:hover, .mas-btn:hover { color: var(--accent); }
+    .mas-btn { align-self: flex-start; text-align: left; }
+    .tile strong::after { white-space: nowrap; }
+
+    /* Ventana de detalle */
+    .vis-box { border-radius: var(--r-lg); box-shadow: var(--sh-2); }
+    .vis-x { border-radius: 50%; }
+    .vis-x:hover { background: var(--ink); color: #fff; }
+
+    /* Detrás de cámaras */
+    .bts-section { border-radius: var(--r-lg); border: 0; background: var(--paper-warm); }
+    .bts-stage, .bts-caption { border-radius: var(--r-md); overflow: hidden; }
+    .bts-thumb { border-radius: var(--r-sm); overflow: hidden; transition: transform var(--t) var(--ease); }
+    .bts-thumb:hover { transform: translateY(-2px); }
+    .bts-arrow { border-radius: 50%; }
+
+    /* Contacto y formulario */
+    .contact-wrapper { border: 0; background: var(--paper-warm); border-radius: var(--r-lg); }
+    .form-title { font-family: var(--font-display); font-size: var(--fs-xl); margin-bottom: var(--sp-1); }
+    .field { display: flex; flex-direction: column; gap: var(--sp-1); }
+    .field label { font-weight: 600; font-size: var(--fs-sm); }
+    .field label small { font-weight: 400; color: var(--ink-soft); }
+    .contact-form input, .contact-form textarea { border: 1.5px solid #8a8378; border-radius: var(--r-sm); font-size: var(--fs-md); transition: border-color var(--t), box-shadow var(--t); }
+    .contact-form input:hover, .contact-form textarea:hover { border-color: var(--ink); }
+    .contact-form input:focus-visible, .contact-form textarea:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(163,57,27,.25); }
+    .contact-form [aria-invalid="true"] { border-color: #b00020; }
+    .err { color: #b00020; font-size: var(--fs-sm); min-height: 1.2em; }
+    .contact-form .btn-solid { cursor: pointer; padding: 0.9rem 1.5rem; font-size: var(--fs-md); align-self: flex-start; }
+    .form-note { font-size: var(--fs-sm); color: var(--ink-soft); }
+    .form-note a { color: var(--ink); font-weight: 600; }
+    .form-ok { color: #14532d; font-weight: 600; }
+    footer { background: var(--ink); color: #e7e2da; border-top: 0; }
+    footer a { color: #fff; }
+
+    /* Movimiento sutil */
+    @keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .js [data-view].active { animation: aparecer 380ms var(--ease) both; }
+    .wa-float { transition: transform var(--t) var(--ease), background var(--t); }
+    .wa-float:hover { transform: translateY(-3px); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    @media print { header, .wa-float, .vis { display: none !important; } .js [data-view] { display: block !important; } }
   </style>
 </head>
 <body>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
   <header>
     <div class="nav-container">
@@ -1014,6 +1162,7 @@
   </header>
 
 
+  <main id="contenido" tabindex="-1">
   <section id="inicio" class="hero" data-view="inicio" style="border-top: none;">
     <div class="hero-content">
       <span class="hero-kicker">Portafolio 2020 – 2026 · Chapinero · San Felipe · Barrios Unidos</span>
@@ -1854,14 +2003,29 @@
           <a href="https://www.tiktok.com/@casamemoria" target="_blank" rel="noopener noreferrer" class="btn-outline">Seguir en TikTok</a>
         </div>
       </div>
-      <form class="contact-form" action="mailto:casaculturalmemoria@gmail.com" method="post" enctype="text/plain">
-        <input type="text" name="nombre" placeholder="Tu nombre completo" required />
-        <input type="email" name="correo" placeholder="Tu correo electrónico" required />
-        <textarea name="mensaje" rows="4" placeholder="Cuéntanos en qué taller, obra o alianza deseas participar..." required></textarea>
-        <button type="submit">Enviar mensaje</button>
+      <form class="contact-form" id="formContacto" novalidate>
+        <h3 class="form-title">Cuéntanos qué te interesa</h3>
+        <div class="field">
+          <label for="f-nombre">Nombre completo</label>
+          <input id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="e-nombre" />
+          <span class="err" id="e-nombre" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="f-correo">Correo electrónico <small>(opcional)</small></label>
+          <input id="f-correo" name="correo" type="email" autocomplete="email" aria-describedby="e-correo" />
+          <span class="err" id="e-correo" role="alert"></span>
+        </div>
+        <div class="field">
+          <label for="f-mensaje">¿En qué taller, obra o alianza quieres participar?</label>
+          <textarea id="f-mensaje" name="mensaje" rows="4" required aria-describedby="e-mensaje"></textarea>
+          <span class="err" id="e-mensaje" role="alert"></span>
+        </div>
+        <button type="submit" class="btn-solid">Enviar por WhatsApp</button>
+        <p class="form-note" id="formEstado" role="status" aria-live="polite">Se abrirá WhatsApp con tu mensaje listo para enviar. También puedes escribir a <a href="mailto:casaculturalmemoria@gmail.com">casaculturalmemoria@gmail.com</a>.</p>
       </form>
     </div>
   </section>
+  </main>
 
   <!-- Botón flotante de WhatsApp -->
   <a class="wa-float" href="https://wa.me/573213474836" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp +57 321 3474836">
@@ -2032,7 +2196,10 @@
           if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
         });
         if (!year) window.scrollTo({ top: 0, behavior: "instant" });
+        if (!route.primera) { const mn = document.getElementById("contenido"); if (mn) mn.focus({ preventScroll: true }); }
+        route.primera = false;
       };
+      route.primera = true;
       yearTabs.forEach((t) => t.addEventListener("click", () => { history.replaceState(null, "", "#proyectos-" + t.dataset.year); route(); }));
       window.addEventListener("hashchange", route);
       route();
@@ -2071,7 +2238,7 @@
 
       // Lista de proyectos: "Leer más" abre foto y detalle
       const vis = document.getElementById("vis");
-      const closeVis = () => vis.classList.remove("open");
+      const closeVis = () => { vis.classList.remove("open"); if (window.__origenVis) window.__origenVis.focus(); };
       const openVis = (card) => {
         const img = card.querySelector("img");
         const visImg = document.getElementById("visImg");
@@ -2080,16 +2247,42 @@
         document.getElementById("visTit").textContent = card.querySelector("h3").textContent;
         document.getElementById("visTxt").textContent = card.querySelector("p").dataset.full || card.querySelector("p").textContent;
         vis.classList.add("open");
+        window.__origenVis = card;
+        document.getElementById("visX").focus();
       };
       document.querySelectorAll('[data-view="proyectos"] .card').forEach((card) => {
         const bt = document.createElement("button");
         bt.type = "button"; bt.className = "leer-mas"; bt.textContent = "Leer más";
         card.querySelector(".card-body").appendChild(bt);
+        card.tabIndex = 0; card.setAttribute("role", "button");
+        card.setAttribute("aria-label", "Ver detalle: " + card.querySelector("h3").textContent);
         card.addEventListener("click", () => openVis(card));
+        card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openVis(card); } });
       });
       document.getElementById("visX").addEventListener("click", closeVis);
       vis.addEventListener("click", (e) => { if (e.target === vis) closeVis(); });
       document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeVis(); });
+
+      // Formulario: validación accesible y envío por WhatsApp
+      const form = document.getElementById("formContacto");
+      if (form) {
+        const campos = { nombre: document.getElementById("f-nombre"), correo: document.getElementById("f-correo"), mensaje: document.getElementById("f-mensaje") };
+        const marcar = (k, msg) => { const el = campos[k]; document.getElementById("e-" + k).textContent = msg; if (msg) el.setAttribute("aria-invalid", "true"); else el.removeAttribute("aria-invalid"); return !msg; };
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const n = campos.nombre.value.trim(), c = campos.correo.value.trim(), m = campos.mensaje.value.trim();
+          const ok = [
+            marcar("nombre", n ? "" : "Escribe tu nombre."),
+            marcar("correo", !c || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c) ? "" : "Revisa el correo: parece incompleto."),
+            marcar("mensaje", m ? "" : "Cuéntanos brevemente qué te interesa.")
+          ].every(Boolean);
+          if (!ok) { form.querySelector('[aria-invalid="true"]').focus(); return; }
+          const txt = "Hola, soy " + n + (c ? " (" + c + ")" : "") + ". " + m;
+          const est = document.getElementById("formEstado");
+          est.classList.add("form-ok"); est.textContent = "Abriendo WhatsApp con tu mensaje…";
+          window.open("https://wa.me/573213474836?text=" + encodeURIComponent(txt), "_blank", "noopener");
+        });
+      }
 
       // Menú desplegable
       const mToggle = document.getElementById("menuToggle");
